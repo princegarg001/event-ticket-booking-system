@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { Prisma, type User as UserRow } from '@prisma/client';
+import { type User as UserRow } from '@prisma/client';
+import { isUniqueViolation } from '../../shared/infrastructure/prisma/prisma-errors';
 import { PrismaService } from '../../shared/infrastructure/prisma/prisma.service';
 import { type UserRepository } from '../application/user.repository';
 import { EmailAlreadyRegisteredError } from '../domain/auth.errors';
@@ -33,7 +34,7 @@ export class PrismaUserRepository implements UserRepository {
       });
     } catch (error) {
       // Two concurrent sign-ups can both pass the use case's pre-check; the unique index decides.
-      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+      if (isUniqueViolation(error)) {
         throw new EmailAlreadyRegisteredError();
       }
       throw error;

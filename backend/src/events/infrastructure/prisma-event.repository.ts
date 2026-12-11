@@ -1,0 +1,66 @@
+import { Injectable } from '@nestjs/common';
+import { type Event as EventRow } from '@prisma/client';
+import { Money } from '../../shared/domain/money';
+import { isUniqueViolation } from '../../shared/infrastructure/prisma/prisma-errors';
+import { PrismaService } from '../../shared/infrastructure/prisma/prisma.service';
+import { type EventRepository } from '../application/event.repository';
+import { Event } from '../domain/event';
+import { EventCode } from '../domain/event-code';
+import { EventCodeTakenError } from '../domain/event.errors';
+
+@Injectable()
+export class PrismaEventRepository implements EventRepository {
+  constructor(private readonly prisma: PrismaService) {}
+
+  async findById(id: string): Promise<Event | null> {
+    const row = await this.prisma.event.findUnique({ where: { id } });
+    return row ? toDomain(row) : null;
+  }
+
+  async findByCode(code: string): Promise<Event | null> {
+    const row = await this.prisma.event.findUnique({ where: { code: code.toUpperCase() } });
+    return row ? toDomain(row) : null;
+  }
+
+  async create(event: Event): Promise<void> {
+    try {
+      await this.prisma.event.create({ data: toRow(event) });
+    } catch (error) {
+      if (isUniqueViolation(error)) throw new EventCodeTakenError(event.code.value);
+      throw error;
+    }
+  }
+}
+
+export function toDomain(row: EventRow): Event {
+  return Event.restore({
+    id: row.id,
+    code: EventCode.of(row.code),
+    name: row.name,
+    description: row.description,
+    venue: row.venue,
+    category: row.category,
+    startsAt: row.startsAt,
+    price: Money.ofCents(row.priceCents),
+    totalSeats: row.totalSeats,
+    availableSeats: row.availableSeats,
+    version: row.version,
+  });
+}
+
+function toRow(event: Event) {
+  const s = event.snapshot();
+  return {
+    id: s.id,
+    code: s.code.value,
+    name: s.name,
+    description: s.description,
+    venue: s.venue,
+    category: s.category,
+    startsAt: s.startsAt,
+    priceCents: s.price.cents,
+    totalSeats: s.totalSeats,
+    availableSeats: s.availableSeats,
+    version: s.version,
+  };
+}

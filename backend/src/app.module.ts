@@ -2,13 +2,15 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from './auth/auth.module';
 import { validateEnv } from './config/env.schema';
-import { PrismaModule } from './shared/infrastructure/prisma/prisma.module';
+import { EventsModule } from './events/events.module';
+import { SharedModule } from './shared/shared.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, cache: true, validate: validateEnv }),
-    PrismaModule,
+    SharedModule,
     AuthModule,
+    EventsModule,
   ],
 })
 export class AppModule {}
