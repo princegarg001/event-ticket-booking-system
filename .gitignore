@@ -49,3 +49,6 @@ Thumbs.db
 # Misc
 *.local
 .cache/
+
+# Embedded PostgreSQL data (npm run db:embedded)
+.pgdata/

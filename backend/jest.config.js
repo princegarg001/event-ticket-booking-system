@@ -6,7 +6,7 @@
  */
 const base = {
   moduleFileExtensions: ['js', 'json', 'ts'],
-  transform: { '^.+\\.ts$': ['ts-jest', { isolatedModules: true }] },
+  transform: { '^.+\\.ts$': ['ts-jest', { transpilation: true }] },
   testEnvironment: 'node',
 };
 

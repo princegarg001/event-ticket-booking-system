@@ -21,7 +21,8 @@
     "noUnusedParameters": true,
     "forceConsistentCasingInFileNames": true,
     "useUnknownInCatchVariables": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "isolatedModules": true
   },
   "include": ["src/**/*", "test/**/*", "prisma/**/*"]
 }

@@ -24,7 +24,8 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "db:embedded": "node scripts/embedded-db.mjs"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.12",
@@ -50,6 +51,7 @@
     "@types/node": "^20.19.43",
     "@types/supertest": "^6.0.3",
     "dotenv": "^16.6.1",
+    "embedded-postgres": "^16.16.0-beta.19",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
