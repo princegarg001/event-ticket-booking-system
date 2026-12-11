@@ -1,19 +1,24 @@
 import {
   Body,
   Controller,
+  Get,
   HttpCode,
   HttpStatus,
   Param,
   ParseUUIDPipe,
   Post,
+  Query,
   Res,
 } from '@nestjs/common';
 import { type Response } from 'express';
 import { type AuthenticatedUser, CurrentUser } from '../../auth/interface/current-user.decorator';
 import { BookTickets } from '../application/book-tickets.use-case';
 import { CancelBooking } from '../application/cancel-booking.use-case';
+import { ListMyBookings } from '../application/list-my-bookings.use-case';
+import { type Page } from '../../shared/application/page';
 import { type BookingView } from '../application/booking.view';
 import { CreateBookingDto } from './dto/create-booking.dto';
+import { MyBookingsQuery } from './dto/my-bookings.query';
 import { IdempotencyKey } from './idempotency-key.decorator';
 
 @Controller('bookings')
@@ -21,7 +26,16 @@ export class BookingsController {
   constructor(
     private readonly bookTickets: BookTickets,
     private readonly cancelBooking: CancelBooking,
+    private readonly listMyBookings: ListMyBookings,
   ) {}
+
+  @Get('me')
+  mine(
+    @CurrentUser() user: AuthenticatedUser,
+    @Query() query: MyBookingsQuery,
+  ): Promise<Page<BookingView>> {
+    return this.listMyBookings.execute(user.id, query.toPageRequest(), query.status);
+  }
 
   /** A replay answers exactly like the original (201 + same body), flagged by a header. */
   @Post()

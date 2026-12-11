@@ -83,3 +83,67 @@ describe('Cancelling bookings (HTTP + PostgreSQL)', () => {
     await cancel(owner, '6f1c1f43-1b44-4f3e-9a55-111111111111').expect(404);
   });
 });
+
+describe('My bookings (HTTP + PostgreSQL)', () => {
+  let t: TestApp;
+
+  beforeAll(async () => {
+    t = await createTestApp();
+    await resetDatabase(t.prisma);
+  });
+  afterAll(() => t.app.close());
+
+  it("lists only the caller's bookings, newest first, filterable by status", async () => {
+    const admin = await signUp(t, 'ADMIN');
+    const [me, other] = await Promise.all([signUp(t), signUp(t)]);
+    const eventId = (
+      await t
+        .http()
+        .post('/events')
+        .set('Authorization', admin.authorization)
+        .send(eventPayload({ name: 'Jazz Night' }))
+        .expect(201)
+    ).body.id;
+    const bookAs = async (s: Session, tickets: number) =>
+      (
+        await t
+          .http()
+          .post('/bookings')
+          .set('Authorization', s.authorization)
+          .send({ eventId, tickets })
+          .expect(201)
+      ).body.id as string;
+
+    await bookAs(me, 1);
+    await bookAs(other, 5);
+    const second = await bookAs(me, 2);
+    await t
+      .http()
+      .post(`/bookings/${second}/cancel`)
+      .set('Authorization', me.authorization)
+      .expect(200);
+
+    const all = await t
+      .http()
+      .get('/bookings/me')
+      .set('Authorization', me.authorization)
+      .expect(200);
+    expect(all.body.total).toBe(2);
+    expect(all.body.items.map((b: { tickets: number }) => b.tickets)).toEqual([2, 1]);
+    expect(all.body.items[0]).toMatchObject({ status: 'CANCELLED', event: { name: 'Jazz Night' } });
+
+    const confirmed = await t
+      .http()
+      .get('/bookings/me?status=CONFIRMED')
+      .set('Authorization', me.authorization)
+      .expect(200);
+    expect(confirmed.body.items).toHaveLength(1);
+
+    await t
+      .http()
+      .get('/bookings/me?status=PENDING')
+      .set('Authorization', me.authorization)
+      .expect(400);
+    await t.http().get('/bookings/me').expect(401);
+  });
+});

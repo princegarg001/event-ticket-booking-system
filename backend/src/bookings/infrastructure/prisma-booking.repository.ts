@@ -1,10 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import { type Booking as BookingRow } from '@prisma/client';
+import { type Booking as BookingRow, Prisma } from '@prisma/client';
+import { type Page, type PageRequest } from '../../shared/application/page';
 import { Money } from '../../shared/domain/money';
 import { isUniqueViolation } from '../../shared/infrastructure/prisma/prisma-errors';
 import { PrismaService } from '../../shared/infrastructure/prisma/prisma.service';
-import { type BookingRepository } from '../application/booking.repository';
-import { Booking } from '../domain/booking';
+import { type BookingRepository, type BookingWithEvent } from '../application/booking.repository';
+import { Booking, type BookingStatus } from '../domain/booking';
 import {
   BookingCancellationConflictError,
   DuplicateIdempotencyKeyError,
@@ -84,6 +85,38 @@ export class PrismaBookingRepository implements BookingRepository {
       where: { userId_idempotencyKey: { userId, idempotencyKey: key } },
     });
     return row ? toDomain(row) : null;
+  }
+
+  async listForUser(
+    userId: string,
+    page: PageRequest,
+    status?: BookingStatus,
+  ): Promise<Page<BookingWithEvent>> {
+    const where: Prisma.BookingWhereInput = { userId, status };
+    // Served by the (user_id, created_at DESC) index; one snapshot for page + total.
+    const [rows, total] = await this.prisma.$transaction(
+      [
+        this.prisma.booking.findMany({
+          where,
+          orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+          take: page.limit,
+          skip: page.offset,
+          include: {
+            event: { select: { id: true, code: true, name: true, venue: true, startsAt: true } },
+          },
+        }),
+        this.prisma.booking.count({ where }),
+      ],
+      { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead },
+    );
+    return {
+      items: rows.map(({ event, ...row }) => ({
+        booking: toDomain(row),
+        event: { ...event, startsAt: event.startsAt.toISOString() },
+      })),
+      total,
+      ...page,
+    };
   }
 
   async findById(id: string): Promise<Booking | null> {
