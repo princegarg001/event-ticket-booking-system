@@ -25,7 +25,8 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
     "postinstall": "prisma generate",
-    "db:embedded": "node scripts/embedded-db.mjs"
+    "db:embedded": "node scripts/embedded-db.mjs",
+    "seed": "ts-node --transpile-only prisma/seed.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.12",
@@ -67,5 +68,8 @@
     "ts-node": "^10.9.2",
     "typescript": "~5.9",
     "typescript-eslint": "^8.75.0"
+  },
+  "prisma": {
+    "seed": "ts-node --transpile-only prisma/seed.ts"
   }
 }

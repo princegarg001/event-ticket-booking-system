@@ -25,6 +25,11 @@ export default tseslint.config(
     },
   },
   {
+    // CLI scripts report to the terminal.
+    files: ['prisma/**/*.ts'],
+    rules: { 'no-console': 'off' },
+  },
+  {
     // Tests lean on Jest/Supertest's loosely-typed matchers and response bodies, and a red
     // test imports code that does not exist yet — that commit must still pass the hook.
     files: ['**/*.spec.ts', 'test/**/*.ts'],
