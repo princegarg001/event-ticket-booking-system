@@ -133,9 +133,8 @@ export function AdminEventsPage() {
                           Add seats
                         </Button>
                         <Button
-                          variant="ghost"
+                          variant="danger-ghost"
                           size="sm"
-                          className="text-rose-600"
                           onClick={() => setPanel({ kind: 'delete', event })}
                         >
                           Delete

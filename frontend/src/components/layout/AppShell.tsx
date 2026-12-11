@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn';
 
 const navLink = ({ isActive }: { isActive: boolean }) =>
   cn(
-    'rounded-md px-3 py-2 text-sm font-medium transition-colors',
+    'whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors',
     isActive
       ? 'bg-brand-50 text-brand-700'
       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
@@ -17,7 +17,10 @@ export function AppShell() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/80 backdrop-blur">
-        <nav className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3" aria-label="Main">
+        <nav
+          className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3"
+          aria-label="Main"
+        >
           <Link
             to="/"
             className="mr-4 flex items-center gap-2 text-lg font-semibold text-slate-900"
@@ -25,19 +28,22 @@ export function AppShell() {
             <img src="/ticket.svg" alt="" className="h-6 w-6" />
             Ticketly
           </Link>
-          <NavLink to="/" end className={navLink}>
-            Events
-          </NavLink>
-          {user && (
-            <NavLink to="/bookings" className={navLink}>
-              My bookings
+          {/* On small screens the links drop to their own scrollable row under the brand. */}
+          <div className="order-last -mx-1 flex w-full gap-1 overflow-x-auto sm:order-none sm:mx-0 sm:w-auto">
+            <NavLink to="/" end className={navLink}>
+              Events
             </NavLink>
-          )}
-          {isAdmin && (
-            <NavLink to="/admin/events" className={navLink}>
-              Manage events
-            </NavLink>
-          )}
+            {user && (
+              <NavLink to="/bookings" className={navLink}>
+                My bookings
+              </NavLink>
+            )}
+            {isAdmin && (
+              <NavLink to="/admin/events" className={navLink}>
+                Manage events
+              </NavLink>
+            )}
+          </div>
           <div className="ml-auto flex items-center gap-3">
             {user ? (
               <>
