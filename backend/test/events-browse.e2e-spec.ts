@@ -76,3 +76,64 @@ describe('Browsing events (HTTP + PostgreSQL)', () => {
     });
   });
 });
+
+describe('Searching events over HTTP', () => {
+  let t: TestApp;
+
+  beforeAll(async () => {
+    t = await createTestApp();
+    await resetDatabase(t.prisma);
+    const admin = await signUp(t, 'ADMIN');
+    for (const override of [
+      {
+        name: 'Jazz Night',
+        venue: 'Blue Note',
+        category: 'Music',
+        priceCents: 2500,
+        startsAt: daysFromNow(5),
+      },
+      {
+        name: 'Rock Festival',
+        venue: 'Main Arena',
+        category: 'Music',
+        priceCents: 8000,
+        startsAt: daysFromNow(10),
+      },
+      {
+        name: 'Comedy Hour',
+        venue: 'Blue Lagoon',
+        category: 'Comedy',
+        priceCents: 1500,
+        startsAt: daysFromNow(15),
+      },
+    ]) {
+      await t
+        .http()
+        .post('/events')
+        .set('Authorization', admin.authorization)
+        .send(eventPayload(override))
+        .expect(201);
+    }
+  });
+  afterAll(() => t.app.close());
+
+  const search = async (query: string) =>
+    (
+      (await t.http().get(`/events?${query}`).expect(200)).body.items as Array<{ name: string }>
+    ).map((e) => e.name);
+
+  it('combines query-string filters', async () => {
+    expect(await search('category=music&maxPriceCents=3000')).toEqual(['Jazz Night']);
+    expect(await search('venue=blue')).toEqual(['Jazz Night', 'Comedy Hour']);
+    expect(await search(`from=${encodeURIComponent(daysFromNow(8))}`)).toEqual([
+      'Rock Festival',
+      'Comedy Hour',
+    ]);
+  });
+
+  it('returns 400 for malformed or inverted filters', async () => {
+    await t.http().get('/events?from=yesterday').expect(400);
+    await t.http().get('/events?minPriceCents=-5').expect(400);
+    await t.http().get('/events?minPriceCents=500&maxPriceCents=100').expect(400);
+  });
+});
