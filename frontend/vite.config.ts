@@ -36,6 +36,8 @@ export default defineConfig({
         'src/lib/api/types.ts', // type declarations only
       ],
       reporter: ['text-summary', 'lcov', 'json-summary'],
+      // Just under current levels: a regression fails CI, normal churn does not.
+      thresholds: { statements: 90, branches: 85, functions: 75, lines: 90 },
     },
   },
 });
