@@ -1,6 +1,6 @@
-import { hash } from 'bcryptjs';
 import { Email } from '../domain/email';
 import { toUserView, User, type UserView } from '../domain/user';
+import { type PasswordHasher } from './password-hasher';
 import { type UserRepository } from './user.repository';
 
 export interface RegisterUserCommand {
@@ -12,12 +12,12 @@ export interface RegisterUserCommand {
 export class RegisterUser {
   constructor(
     private readonly users: UserRepository,
-    private readonly options: { saltRounds: number },
+    private readonly hasher: PasswordHasher,
   ) {}
 
   async execute(command: RegisterUserCommand): Promise<UserView> {
     const email = Email.of(command.email);
-    const passwordHash = await hash(command.password, this.options.saltRounds);
+    const passwordHash = await this.hasher.hash(command.password);
     const user = User.register({ email, name: command.name, passwordHash });
     await this.users.create(user);
     return toUserView(user);
