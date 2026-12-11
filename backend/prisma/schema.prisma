@@ -1,0 +1,81 @@
+// Persistence model. Business rules live in the domain layer; the database adds a second,
+// independent line of defence (unique codes, CHECK constraints on seat arithmetic) so no
+// code path — including a buggy one — can oversell an event or store a negative price.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id           String    @id @db.Uuid
+  email        String    @unique @db.VarChar(254)
+  name         String    @db.VarChar(100)
+  passwordHash String    @map("password_hash")
+  role         Role      @default(USER)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  bookings     Booking[]
+
+  @@map("users")
+}
+
+model Event {
+  id             String    @id @db.Uuid
+  code           String    @unique @db.VarChar(32)
+  name           String    @db.VarChar(200)
+  description    String    @default("") @db.Text
+  venue          String    @db.VarChar(200)
+  category       String    @db.VarChar(60)
+  startsAt       DateTime  @map("starts_at") @db.Timestamptz(3)
+  /// Money is stored in minor units (cents) — never floats.
+  priceCents     Int       @map("price_cents")
+  totalSeats     Int       @map("total_seats")
+  availableSeats Int       @map("available_seats")
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  bookings       Booking[]
+
+  @@index([startsAt])
+  @@index([category, startsAt])
+  /// Trigram GIN indexes make case-insensitive substring search (ILIKE '%q%') index-backed.
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "events_name_trgm_idx")
+  @@index([venue(ops: raw("gin_trgm_ops"))], type: Gin, map: "events_venue_trgm_idx")
+  @@map("events")
+}
+
+model Booking {
+  id             String        @id @db.Uuid
+  userId         String        @map("user_id") @db.Uuid
+  eventId        String        @map("event_id") @db.Uuid
+  ticketCount    Int           @map("ticket_count")
+  /// Price frozen at purchase time; later event price changes never touch these.
+  unitPriceCents Int           @map("unit_price_cents")
+  totalCents     Int           @map("total_cents")
+  status         BookingStatus @default(CONFIRMED)
+  /// Client-supplied key that makes POST /bookings safe to retry.
+  idempotencyKey String?       @map("idempotency_key") @db.VarChar(100)
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  cancelledAt    DateTime?     @map("cancelled_at") @db.Timestamptz(3)
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event          Event         @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([eventId, status])
+  @@map("bookings")
+}
