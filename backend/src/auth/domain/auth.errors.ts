@@ -18,3 +18,12 @@ export class InvalidCredentialsError extends DomainError {
     super('Invalid email or password');
   }
 }
+
+export class UserNotFoundError extends DomainError {
+  readonly kind = 'not_found';
+  readonly code = 'USER_NOT_FOUND';
+
+  constructor() {
+    super('User not found');
+  }
+}

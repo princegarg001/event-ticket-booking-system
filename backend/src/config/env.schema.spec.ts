@@ -17,6 +17,12 @@ describe('validateEnv', () => {
     expect(() => validateEnv({ ...valid, JWT_SECRET: 'short' })).toThrow(/JWT_SECRET/);
   });
 
+  it('parses the token lifetime into seconds and rejects vague durations', () => {
+    expect(validateEnv({ ...valid, JWT_EXPIRES_IN: '15m' }).JWT_EXPIRES_IN).toBe(900);
+    expect(validateEnv(valid).JWT_EXPIRES_IN).toBe(86_400);
+    expect(() => validateEnv({ ...valid, JWT_EXPIRES_IN: '1 day' })).toThrow(/JWT_EXPIRES_IN/);
+  });
+
   it('requires a database URL', () => {
     expect(() => validateEnv({ JWT_SECRET: valid.JWT_SECRET })).toThrow(/DATABASE_URL/);
   });
