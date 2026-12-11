@@ -25,12 +25,15 @@ export default tseslint.config(
     },
   },
   {
-    // Tests lean on Jest/Supertest's loosely-typed matchers and response bodies.
+    // Tests lean on Jest/Supertest's loosely-typed matchers and response bodies, and a red
+    // test imports code that does not exist yet — that commit must still pass the hook.
     files: ['**/*.spec.ts', 'test/**/*.ts'],
     rules: {
       '@typescript-eslint/no-unsafe-assignment': 'off',
       '@typescript-eslint/no-unsafe-member-access': 'off',
       '@typescript-eslint/no-unsafe-argument': 'off',
+      '@typescript-eslint/no-unsafe-call': 'off',
+      '@typescript-eslint/no-unsafe-return': 'off',
       '@typescript-eslint/unbound-method': 'off',
     },
   },
