@@ -1,3 +1,4 @@
+import { InvalidCredentialsError } from '../domain/auth.errors';
 import { FakePasswordHasher } from '../testing/fake-password-hasher';
 import { FakeTokenIssuer } from '../testing/fake-token-issuer';
 import { InMemoryUserRepository } from '../testing/in-memory-user.repository';
@@ -23,5 +24,13 @@ describe('LoginUser', () => {
       sub: result.user.id,
       role: 'USER',
     });
+  });
+
+  it.each([
+    ['a wrong password', { ...credentials, password: 'not-the-password' }],
+    ['an unknown email', { ...credentials, email: 'nobody@example.com' }],
+    ['a malformed email', { ...credentials, email: 'not-an-email' }],
+  ])('rejects %s with the same vague error', async (_case, attempt) => {
+    await expect(loginUser.execute(attempt)).rejects.toBeInstanceOf(InvalidCredentialsError);
   });
 });
