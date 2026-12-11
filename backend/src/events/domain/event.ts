@@ -79,6 +79,11 @@ export class Event {
     return this.props.version;
   }
 
+  /** A copy of the state, for persistence adapters. */
+  snapshot(): EventProps {
+    return { ...this.props };
+  }
+
   hasStarted(now: Date): boolean {
     return this.props.startsAt.getTime() <= now.getTime();
   }
