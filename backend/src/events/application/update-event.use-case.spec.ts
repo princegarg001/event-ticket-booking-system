@@ -1,3 +1,4 @@
+import { Event } from '../domain/event';
 import { FixedClock } from '../../shared/testing/fixed-clock';
 import {
   EventCodeTakenError,
@@ -87,9 +88,7 @@ describe('UpdateEvent', () => {
     // A booking for 30 seats lands between our read and our write, exactly once.
     events.beforeNextUpdate(async () => {
       const current = (await events.findById(event.id))!;
-      await events.forceSave(
-        anEvent({ ...current.snapshot(), code: 'EV-RACE', availableSeats: 70 }),
-      );
+      await events.forceSave(Event.restore({ ...current.snapshot(), availableSeats: 70 }));
     });
 
     const view = await updateEvent.execute(event.id, { totalSeats: 120 });

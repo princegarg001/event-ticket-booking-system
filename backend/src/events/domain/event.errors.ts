@@ -27,3 +27,12 @@ export class EventConcurrentlyModifiedError extends DomainError {
     super('The event was modified by another request; please retry');
   }
 }
+
+export class SeatsBelowSoldError extends DomainError {
+  readonly kind = 'rule_violation';
+  readonly code = 'SEATS_BELOW_SOLD';
+
+  constructor(sold: number) {
+    super(`Capacity cannot be lower than the ${sold} seats already sold`);
+  }
+}

@@ -81,4 +81,79 @@ describe('Events admin (HTTP + PostgreSQL)', () => {
         .expect(400);
     });
   });
+
+  describe('PATCH /events/:id', () => {
+    const createAs = async (session: Session, override: Record<string, unknown> = {}) =>
+      (
+        await t
+          .http()
+          .post('/events')
+          .set('Authorization', session.authorization)
+          .send(eventPayload(override))
+          .expect(201)
+      ).body as { id: string; code: string };
+
+    it('lets an admin change selected fields', async () => {
+      const event = await createAs(admin);
+
+      const res = await t
+        .http()
+        .patch(`/events/${event.id}`)
+        .set('Authorization', admin.authorization)
+        .send({ name: 'Late Jazz', priceCents: 3000 })
+        .expect(200);
+
+      expect(res.body).toMatchObject({ name: 'Late Jazz', priceCents: 3000, code: event.code });
+    });
+
+    it('is forbidden to regular users', async () => {
+      const event = await createAs(admin);
+      await t
+        .http()
+        .patch(`/events/${event.id}`)
+        .set('Authorization', user.authorization)
+        .send({ name: 'Hijacked' })
+        .expect(403);
+    });
+
+    it('returns 409 when the new code belongs to another event', async () => {
+      const [first, second] = [await createAs(admin), await createAs(admin)];
+
+      const res = await t
+        .http()
+        .patch(`/events/${second.id}`)
+        .set('Authorization', admin.authorization)
+        .send({ code: first.code.toLowerCase() })
+        .expect(409);
+      expect(res.body.code).toBe('EVENT_CODE_TAKEN');
+    });
+
+    it('returns 422 when capacity would drop below seats already sold', async () => {
+      const event = await createAs(admin, { totalSeats: 10 });
+      await t.prisma.event.update({ where: { id: event.id }, data: { availableSeats: 4 } });
+
+      const res = await t
+        .http()
+        .patch(`/events/${event.id}`)
+        .set('Authorization', admin.authorization)
+        .send({ totalSeats: 5 })
+        .expect(422);
+      expect(res.body.code).toBe('SEATS_BELOW_SOLD');
+    });
+
+    it('returns 404 for an unknown event and 400 for a malformed id', async () => {
+      await t
+        .http()
+        .patch('/events/6f1c1f43-1b44-4f3e-9a55-111111111111')
+        .set('Authorization', admin.authorization)
+        .send({ name: 'x' })
+        .expect(404);
+      await t
+        .http()
+        .patch('/events/not-a-uuid')
+        .set('Authorization', admin.authorization)
+        .send({ name: 'x' })
+        .expect(400);
+    });
+  });
 });

@@ -7,4 +7,10 @@ export interface EventRepository {
   findByCode(code: string): Promise<Event | null>;
   /** Inserts a new event. Throws EventCodeTakenError if the code is already used. */
   create(event: Event): Promise<void>;
+  /**
+   * Saves an edited event only if nobody changed it since it was read (`event.version`),
+   * then bumps the version. Throws EventConcurrentlyModifiedError when the check fails,
+   * EventNotFoundError when it no longer exists, EventCodeTakenError on a code clash.
+   */
+  update(event: Event): Promise<void>;
 }

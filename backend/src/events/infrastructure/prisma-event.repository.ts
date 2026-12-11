@@ -6,7 +6,11 @@ import { PrismaService } from '../../shared/infrastructure/prisma/prisma.service
 import { type EventRepository } from '../application/event.repository';
 import { Event } from '../domain/event';
 import { EventCode } from '../domain/event-code';
-import { EventCodeTakenError } from '../domain/event.errors';
+import {
+  EventCodeTakenError,
+  EventConcurrentlyModifiedError,
+  EventNotFoundError,
+} from '../domain/event.errors';
 
 @Injectable()
 export class PrismaEventRepository implements EventRepository {
@@ -29,6 +33,23 @@ export class PrismaEventRepository implements EventRepository {
       if (isUniqueViolation(error)) throw new EventCodeTakenError(event.code.value);
       throw error;
     }
+  }
+
+  async update(event: Event): Promise<void> {
+    const { id, version, ...data } = toRow(event);
+    try {
+      // Compare-and-swap on the version we read: a concurrent booking or edit makes it miss.
+      const { count } = await this.prisma.event.updateMany({
+        where: { id, version },
+        data: { ...data, version: { increment: 1 } },
+      });
+      if (count === 1) return;
+    } catch (error) {
+      if (isUniqueViolation(error)) throw new EventCodeTakenError(event.code.value);
+      throw error;
+    }
+    const stillExists = (await this.prisma.event.count({ where: { id } })) > 0;
+    throw stillExists ? new EventConcurrentlyModifiedError() : new EventNotFoundError();
   }
 }
 

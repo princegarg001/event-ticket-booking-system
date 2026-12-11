@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { InvalidValueError } from '../../shared/domain/domain-error';
 import { type Money } from '../../shared/domain/money';
 import { type EventCode } from './event-code';
+import { SeatsBelowSoldError } from './event.errors';
 
 export interface NewEventProps {
   code: EventCode;
@@ -13,6 +14,8 @@ export interface NewEventProps {
   price: Money;
   totalSeats: number;
 }
+
+export type EventChanges = Partial<NewEventProps>;
 
 export interface EventProps extends NewEventProps {
   id: string;
@@ -79,6 +82,27 @@ export class Event {
     return this.props.version;
   }
 
+  /** Seats sold so far — the floor for any capacity change. */
+  get soldSeats(): number {
+    return this.props.totalSeats - this.props.availableSeats;
+  }
+
+  /** Applies an admin edit. Only the given fields change; invariants are re-checked. */
+  update(changes: EventChanges, now: Date): void {
+    if (changes.startsAt && changes.startsAt.getTime() <= now.getTime()) {
+      throw new InvalidValueError('An event must start in the future');
+    }
+    let { totalSeats, availableSeats } = this.props;
+    if (changes.totalSeats !== undefined) {
+      assertSeatCount(changes.totalSeats, 'Total seats');
+      if (changes.totalSeats < this.soldSeats) throw new SeatsBelowSoldError(this.soldSeats);
+      availableSeats = changes.totalSeats - this.soldSeats;
+      totalSeats = changes.totalSeats;
+    }
+    const merged = { ...this.props, ...definedOnly(changes) };
+    this.props = { ...merged, ...normalise(merged), totalSeats, availableSeats };
+  }
+
   /** A copy of the state, for persistence adapters. */
   snapshot(): EventProps {
     return { ...this.props };
@@ -100,6 +124,12 @@ function normalise<T extends Pick<NewEventProps, 'name' | 'venue' | 'category' |
     category: requireText(input.category, 'Category').toLowerCase(),
     description: input.description.trim(),
   };
+}
+
+function definedOnly<T extends object>(changes: T): Partial<T> {
+  return Object.fromEntries(
+    Object.entries(changes).filter(([, value]) => value !== undefined),
+  ) as Partial<T>;
 }
 
 function requireText(value: string, label: string): string {

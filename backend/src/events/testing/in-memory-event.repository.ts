@@ -1,26 +1,75 @@
 import { type EventRepository } from '../application/event.repository';
 import { Event } from '../domain/event';
-import { EventCodeTakenError } from '../domain/event.errors';
+import {
+  EventCodeTakenError,
+  EventConcurrentlyModifiedError,
+  EventNotFoundError,
+} from '../domain/event.errors';
 
-/** Mirrors the guarantees of the Prisma adapter (unique code, copy-on-read) for unit tests. */
+type Hook = () => Promise<void>;
+
+/**
+ * Mirrors the guarantees of the Prisma adapter (unique code, optimistic version check,
+ * copy-on-read) for fast unit tests, plus hooks to simulate concurrent writers.
+ */
 export class InMemoryEventRepository implements EventRepository {
   protected readonly rows = new Map<string, Event>();
+  private beforeUpdateHooks: Hook[] = [];
+  private conflictForever = false;
 
   findById(id: string): Promise<Event | null> {
     return Promise.resolve(this.copy(this.rows.get(id)));
   }
 
   findByCode(code: string): Promise<Event | null> {
-    const match = [...this.rows.values()].find((e) => e.code.value === code.toUpperCase());
-    return Promise.resolve(this.copy(match));
+    return Promise.resolve(this.copy(this.withCode(code.toUpperCase())));
   }
 
   create(event: Event): Promise<void> {
-    if ([...this.rows.values()].some((e) => e.code.equals(event.code))) {
+    if (this.withCode(event.code.value)) {
       return Promise.reject(new EventCodeTakenError(event.code.value));
     }
     this.rows.set(event.id, this.copy(event)!);
     return Promise.resolve();
+  }
+
+  async update(event: Event): Promise<void> {
+    await this.beforeUpdateHooks.shift()?.();
+    const stored = this.rows.get(event.id);
+    if (!stored) throw new EventNotFoundError();
+    if (this.conflictForever || stored.version !== event.version) {
+      throw new EventConcurrentlyModifiedError();
+    }
+    const clash = this.withCode(event.code.value);
+    if (clash && clash.id !== event.id) throw new EventCodeTakenError(event.code.value);
+    this.store(event);
+  }
+
+  // ---- test controls -------------------------------------------------------------------
+
+  /** Runs `hook` right before the next update is applied — e.g. a competing write. */
+  beforeNextUpdate(hook: Hook): void {
+    this.beforeUpdateHooks.push(hook);
+  }
+
+  alwaysConflictOnUpdate(): void {
+    this.conflictForever = true;
+  }
+
+  /** Writes unconditionally, as another process would, bumping the version. */
+  forceSave(event: Event): Promise<void> {
+    this.store(event);
+    return Promise.resolve();
+  }
+
+  // ---------------------------------------------------------------------------------------
+
+  protected store(event: Event): void {
+    this.rows.set(event.id, Event.restore({ ...event.snapshot(), version: event.version + 1 }));
+  }
+
+  private withCode(code: string): Event | undefined {
+    return [...this.rows.values()].find((e) => e.code.value === code);
   }
 
   /** Stored aggregates are never shared with callers, just like rows in a database. */
