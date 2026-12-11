@@ -1,0 +1,18 @@
+{
+  "name": "event-ticket-booking-system",
+  "private": true,
+  "description": "Repo-level tooling only (git hooks). The apps live in backend/ and frontend/.",
+  "scripts": {
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "backend/{src,test,prisma}/**/*.ts": "node scripts/lint-staged-backend.cjs",
+    "frontend/src/**/*.{ts,tsx}": "node scripts/lint-staged-frontend.cjs"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.2"
+  }
+}
