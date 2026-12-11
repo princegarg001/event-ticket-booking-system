@@ -45,3 +45,28 @@ export class EventHasActiveBookingsError extends DomainError {
     super('An event with confirmed bookings cannot be deleted; cancel the bookings first');
   }
 }
+
+export class InsufficientSeatsError extends DomainError {
+  readonly kind = 'rule_violation';
+  readonly code = 'INSUFFICIENT_SEATS';
+
+  constructor(
+    readonly requested: number,
+    readonly available: number,
+  ) {
+    super(
+      available === 0
+        ? 'This event is sold out'
+        : `Only ${available} seat${available === 1 ? '' : 's'} left; you asked for ${requested}`,
+    );
+  }
+}
+
+export class EventAlreadyStartedError extends DomainError {
+  readonly kind = 'rule_violation';
+  readonly code = 'EVENT_ALREADY_STARTED';
+
+  constructor() {
+    super('This event has already started');
+  }
+}

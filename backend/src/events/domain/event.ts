@@ -2,7 +2,12 @@ import { randomUUID } from 'node:crypto';
 import { InvalidValueError } from '../../shared/domain/domain-error';
 import { type Money } from '../../shared/domain/money';
 import { type EventCode } from './event-code';
-import { SeatsBelowSoldError } from './event.errors';
+import { type TicketCount } from '../../bookings/domain/ticket-count';
+import {
+  EventAlreadyStartedError,
+  InsufficientSeatsError,
+  SeatsBelowSoldError,
+} from './event.errors';
 
 export interface NewEventProps {
   code: EventCode;
@@ -80,6 +85,23 @@ export class Event {
   }
   get version(): number {
     return this.props.version;
+  }
+
+  get isSoldOut(): boolean {
+    return this.props.availableSeats === 0;
+  }
+
+  /**
+   * Takes seats for a booking and returns the unit price to freeze on it. Nothing changes
+   * when a rule is broken, so a refused booking never leaks seats.
+   */
+  book(tickets: TicketCount, now: Date): Money {
+    if (this.hasStarted(now)) throw new EventAlreadyStartedError();
+    if (tickets.value > this.props.availableSeats) {
+      throw new InsufficientSeatsError(tickets.value, this.props.availableSeats);
+    }
+    this.props.availableSeats -= tickets.value;
+    return this.props.price;
   }
 
   /** Seats sold so far — the floor for any capacity change. */
