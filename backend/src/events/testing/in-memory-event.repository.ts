@@ -14,7 +14,9 @@ type Hook = () => Promise<void>;
  */
 export class InMemoryEventRepository implements EventRepository {
   protected readonly rows = new Map<string, Event>();
+  private readonly eventsWithBookings = new Set<string>();
   private beforeUpdateHooks: Hook[] = [];
+  private beforeDeleteHooks: Hook[] = [];
   private conflictForever = false;
 
   findById(id: string): Promise<Event | null> {
@@ -45,11 +47,31 @@ export class InMemoryEventRepository implements EventRepository {
     this.store(event);
   }
 
+  async delete(event: Event): Promise<void> {
+    await this.beforeDeleteHooks.shift()?.();
+    const stored = this.rows.get(event.id);
+    if (!stored) throw new EventNotFoundError();
+    if (stored.version !== event.version) throw new EventConcurrentlyModifiedError();
+    this.rows.delete(event.id);
+  }
+
+  hasActiveBookings(eventId: string): Promise<boolean> {
+    return Promise.resolve(this.eventsWithBookings.has(eventId));
+  }
+
   // ---- test controls -------------------------------------------------------------------
 
   /** Runs `hook` right before the next update is applied — e.g. a competing write. */
   beforeNextUpdate(hook: Hook): void {
     this.beforeUpdateHooks.push(hook);
+  }
+
+  beforeNextDelete(hook: Hook): void {
+    this.beforeDeleteHooks.push(hook);
+  }
+
+  markActiveBookings(eventId: string): void {
+    this.eventsWithBookings.add(eventId);
   }
 
   alwaysConflictOnUpdate(): void {

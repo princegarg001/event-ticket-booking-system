@@ -36,3 +36,12 @@ export class SeatsBelowSoldError extends DomainError {
     super(`Capacity cannot be lower than the ${sold} seats already sold`);
   }
 }
+
+export class EventHasActiveBookingsError extends DomainError {
+  readonly kind = 'conflict';
+  readonly code = 'EVENT_HAS_ACTIVE_BOOKINGS';
+
+  constructor() {
+    super('An event with confirmed bookings cannot be deleted; cancel the bookings first');
+  }
+}

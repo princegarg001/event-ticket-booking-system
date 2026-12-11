@@ -156,4 +156,65 @@ describe('Events admin (HTTP + PostgreSQL)', () => {
         .expect(400);
     });
   });
+
+  describe('DELETE /events/:id', () => {
+    const create = async () =>
+      (
+        await t
+          .http()
+          .post('/events')
+          .set('Authorization', admin.authorization)
+          .send(eventPayload())
+          .expect(201)
+      ).body as { id: string };
+
+    it('lets an admin delete an event without bookings', async () => {
+      const event = await create();
+
+      await t
+        .http()
+        .delete(`/events/${event.id}`)
+        .set('Authorization', admin.authorization)
+        .expect(204);
+      expect(await t.prisma.event.count()).toBe(0);
+    });
+
+    it('is forbidden to regular users', async () => {
+      const event = await create();
+      await t
+        .http()
+        .delete(`/events/${event.id}`)
+        .set('Authorization', user.authorization)
+        .expect(403);
+    });
+
+    it('refuses while confirmed bookings exist', async () => {
+      const event = await create();
+      await t.prisma.booking.create({
+        data: {
+          id: '0e0b7b3e-6f0a-4c39-9a3e-222222222222',
+          userId: user.userId,
+          eventId: event.id,
+          ticketCount: 2,
+          unitPriceCents: 2500,
+          totalCents: 5000,
+        },
+      });
+
+      const res = await t
+        .http()
+        .delete(`/events/${event.id}`)
+        .set('Authorization', admin.authorization)
+        .expect(409);
+      expect(res.body.code).toBe('EVENT_HAS_ACTIVE_BOOKINGS');
+    });
+
+    it('returns 404 for an unknown event', async () => {
+      await t
+        .http()
+        .delete('/events/6f1c1f43-1b44-4f3e-9a55-111111111111')
+        .set('Authorization', admin.authorization)
+        .expect(404);
+    });
+  });
 });

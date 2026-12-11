@@ -48,8 +48,29 @@ export class PrismaEventRepository implements EventRepository {
       if (isUniqueViolation(error)) throw new EventCodeTakenError(event.code.value);
       throw error;
     }
+    throw await this.explainMiss(id);
+  }
+
+  async delete(event: Event): Promise<void> {
+    const { count } = await this.prisma.event.deleteMany({
+      where: { id: event.id, version: event.version },
+    });
+    if (count === 1) return;
+    throw await this.explainMiss(event.id);
+  }
+
+  async hasActiveBookings(eventId: string): Promise<boolean> {
+    const booking = await this.prisma.booking.findFirst({
+      where: { eventId, status: 'CONFIRMED' },
+      select: { id: true },
+    });
+    return booking !== null;
+  }
+
+  /** A conditional write matched no row: either the event is gone or its version moved on. */
+  private async explainMiss(id: string): Promise<Error> {
     const stillExists = (await this.prisma.event.count({ where: { id } })) > 0;
-    throw stillExists ? new EventConcurrentlyModifiedError() : new EventNotFoundError();
+    return stillExists ? new EventConcurrentlyModifiedError() : new EventNotFoundError();
   }
 }
 

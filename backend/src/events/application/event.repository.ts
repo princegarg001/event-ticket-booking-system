@@ -13,4 +13,8 @@ export interface EventRepository {
    * EventNotFoundError when it no longer exists, EventCodeTakenError on a code clash.
    */
   update(event: Event): Promise<void>;
+  /** Deletes the event only if it is still at `event.version` (same contract as update). */
+  delete(event: Event): Promise<void>;
+  /** True while any CONFIRMED booking exists for the event. */
+  hasActiveBookings(eventId: string): Promise<boolean>;
 }
