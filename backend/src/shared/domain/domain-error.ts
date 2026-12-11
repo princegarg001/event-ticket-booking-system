@@ -20,3 +20,11 @@ export class InvalidValueError extends DomainError {
   readonly kind = 'validation';
   readonly code = 'INVALID_VALUE';
 }
+
+/**
+ * A write lost a race with another write. Retryable: re-reading current state and
+ * re-applying the rules either succeeds or produces the precise business error.
+ */
+export abstract class ConcurrencyConflictError extends DomainError {
+  readonly kind = 'conflict';
+}

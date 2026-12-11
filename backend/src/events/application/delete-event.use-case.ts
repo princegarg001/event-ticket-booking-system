@@ -1,6 +1,6 @@
 import { EventHasActiveBookingsError, EventNotFoundError } from '../domain/event.errors';
 import { type EventRepository } from './event.repository';
-import { retryOnConflict } from './retry-on-conflict';
+import { retryOnConflict } from '../../shared/application/retry-on-conflict';
 
 export class DeleteEvent {
   constructor(private readonly events: EventRepository) {}

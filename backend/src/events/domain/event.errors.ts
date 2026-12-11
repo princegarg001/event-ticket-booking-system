@@ -1,4 +1,4 @@
-import { DomainError } from '../../shared/domain/domain-error';
+import { ConcurrencyConflictError, DomainError } from '../../shared/domain/domain-error';
 
 export class EventCodeTakenError extends DomainError {
   readonly kind = 'conflict';
@@ -19,8 +19,7 @@ export class EventNotFoundError extends DomainError {
 }
 
 /** Someone else changed the event between our read and our write. Safe to retry. */
-export class EventConcurrentlyModifiedError extends DomainError {
-  readonly kind = 'conflict';
+export class EventConcurrentlyModifiedError extends ConcurrencyConflictError {
   readonly code = 'EVENT_MODIFIED_CONCURRENTLY';
 
   constructor() {

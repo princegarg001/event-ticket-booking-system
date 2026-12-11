@@ -5,7 +5,7 @@ import { EventCode } from '../domain/event-code';
 import { EventCodeTakenError, EventNotFoundError } from '../domain/event.errors';
 import { type EventRepository } from './event.repository';
 import { toEventView, type EventView } from './event.view';
-import { retryOnConflict } from './retry-on-conflict';
+import { retryOnConflict } from '../../shared/application/retry-on-conflict';
 
 export interface UpdateEventCommand {
   code?: string;

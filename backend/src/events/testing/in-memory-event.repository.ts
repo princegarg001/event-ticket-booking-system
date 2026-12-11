@@ -72,6 +72,17 @@ export class InMemoryEventRepository implements EventRepository {
     });
   }
 
+  /**
+   * Applies `change` to the stored event as one indivisible step (bumping the version), the
+   * in-memory equivalent of a conditional UPDATE. If `change` throws, nothing is stored.
+   */
+  mutate(id: string, change: (event: Event | null) => void): void {
+    const stored = this.rows.get(id);
+    const working = this.copy(stored);
+    change(working);
+    if (working) this.store(working);
+  }
+
   // ---- test controls -------------------------------------------------------------------
 
   /** Runs `hook` right before the next update is applied — e.g. a competing write. */
