@@ -217,4 +217,50 @@ describe('Events admin (HTTP + PostgreSQL)', () => {
         .expect(404);
     });
   });
+
+  describe('POST /events/:id/seats', () => {
+    it('lets an admin add seats, raising capacity and availability', async () => {
+      const event = (
+        await t
+          .http()
+          .post('/events')
+          .set('Authorization', admin.authorization)
+          .send(eventPayload({ totalSeats: 2 }))
+          .expect(201)
+      ).body as { id: string };
+
+      const res = await t
+        .http()
+        .post(`/events/${event.id}/seats`)
+        .set('Authorization', admin.authorization)
+        .send({ count: 3 })
+        .expect(200);
+
+      expect(res.body).toMatchObject({ totalSeats: 5, availableSeats: 5 });
+    });
+
+    it('is forbidden to regular users and validates the count', async () => {
+      const event = (
+        await t
+          .http()
+          .post('/events')
+          .set('Authorization', admin.authorization)
+          .send(eventPayload())
+          .expect(201)
+      ).body as { id: string };
+
+      await t
+        .http()
+        .post(`/events/${event.id}/seats`)
+        .set('Authorization', user.authorization)
+        .send({ count: 3 })
+        .expect(403);
+      await t
+        .http()
+        .post(`/events/${event.id}/seats`)
+        .set('Authorization', admin.authorization)
+        .send({ count: 0 })
+        .expect(400);
+    });
+  });
 });

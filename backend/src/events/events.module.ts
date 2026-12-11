@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { CLOCK, type Clock } from '../shared/application/clock';
+import { AddSeats } from './application/add-seats.use-case';
 import { CreateEvent } from './application/create-event.use-case';
 import { DeleteEvent } from './application/delete-event.use-case';
 import { EVENT_REPOSITORY, type EventRepository } from './application/event.repository';
@@ -39,6 +40,11 @@ const withRepoAndClock = [EVENT_REPOSITORY, CLOCK];
       provide: DeleteEvent,
       inject: [EVENT_REPOSITORY],
       useFactory: (events: EventRepository) => new DeleteEvent(events),
+    },
+    {
+      provide: AddSeats,
+      inject: withRepoAndClock,
+      useFactory: (events: EventRepository, clock: Clock) => new AddSeats(events, clock),
     },
   ],
   exports: [EVENT_REPOSITORY],

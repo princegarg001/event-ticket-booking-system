@@ -21,4 +21,10 @@ export interface EventRepository {
   hasActiveBookings(eventId: string): Promise<boolean>;
   /** Matching events ordered by start time (then id, for stable pages). */
   search(criteria: EventSearchCriteria, page: PageRequest): Promise<Page<Event>>;
+  /**
+   * Atomically adds `count` seats to both capacity and availability, provided the event has
+   * not started at `now`. Returns the updated event. Throws EventNotFoundError or
+   * EventAlreadyStartedError.
+   */
+  addSeats(eventId: string, count: number, now: Date): Promise<Event>;
 }

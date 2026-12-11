@@ -83,6 +83,14 @@ export class InMemoryEventRepository implements EventRepository {
     if (working) this.store(working);
   }
 
+  async addSeats(eventId: string, count: number, now: Date): Promise<Event> {
+    this.mutate(eventId, (event) => {
+      if (!event) throw new EventNotFoundError();
+      event.addSeats(count, now);
+    });
+    return (await this.findById(eventId))!;
+  }
+
   // ---- test controls -------------------------------------------------------------------
 
   /** Runs `hook` right before the next update is applied — e.g. a competing write. */

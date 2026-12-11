@@ -104,6 +104,14 @@ export class Event {
     return this.props.price;
   }
 
+  /** Grows capacity; the new seats are immediately available. */
+  addSeats(count: number, now: Date): void {
+    if (this.hasStarted(now)) throw new EventAlreadyStartedError();
+    assertSeatCount(count, 'Seats to add');
+    this.props.totalSeats += count;
+    this.props.availableSeats += count;
+  }
+
   /** Seats sold so far — the floor for any capacity change. */
   get soldSeats(): number {
     return this.props.totalSeats - this.props.availableSeats;

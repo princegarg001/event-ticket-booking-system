@@ -9,6 +9,7 @@ import { type EventRepository } from '../application/event.repository';
 import { Event } from '../domain/event';
 import { EventCode } from '../domain/event-code';
 import {
+  EventAlreadyStartedError,
   EventCodeTakenError,
   EventConcurrentlyModifiedError,
   EventNotFoundError,
@@ -59,6 +60,21 @@ export class PrismaEventRepository implements EventRepository {
     });
     if (count === 1) return;
     throw await this.explainMiss(event.id);
+  }
+
+  async addSeats(eventId: string, count: number, now: Date): Promise<Event> {
+    const { count: updated } = await this.prisma.event.updateMany({
+      where: { id: eventId, startsAt: { gt: now } },
+      data: {
+        totalSeats: { increment: count },
+        availableSeats: { increment: count },
+        version: { increment: 1 },
+      },
+    });
+    const row = await this.prisma.event.findUnique({ where: { id: eventId } });
+    if (!row) throw new EventNotFoundError();
+    if (updated === 0) throw new EventAlreadyStartedError();
+    return toDomain(row);
   }
 
   async hasActiveBookings(eventId: string): Promise<boolean> {
