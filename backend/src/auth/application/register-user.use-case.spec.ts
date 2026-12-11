@@ -1,3 +1,4 @@
+import { EmailAlreadyRegisteredError } from '../domain/auth.errors';
 import { FakePasswordHasher } from '../testing/fake-password-hasher';
 import { InMemoryUserRepository } from '../testing/in-memory-user.repository';
 import { RegisterUser } from './register-user.use-case';
@@ -29,5 +30,13 @@ describe('RegisterUser', () => {
     const user = await registerUser.execute({ name: 'Ada', email: 'ada@example.com', password });
 
     expect(user).not.toHaveProperty('passwordHash');
+  });
+
+  it('rejects an email that is already registered, ignoring case', async () => {
+    await registerUser.execute({ name: 'Ada', email: 'ada@example.com', password });
+
+    await expect(
+      registerUser.execute({ name: 'Imposter', email: 'ADA@example.com', password }),
+    ).rejects.toBeInstanceOf(EmailAlreadyRegisteredError);
   });
 });
