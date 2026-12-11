@@ -1,17 +1,32 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Pagination } from '@/components/ui/Pagination';
+import { useAuth } from '@/features/auth/useAuth';
+import { BookingDialog } from '@/features/bookings/BookingDialog';
+import { BookButton } from '@/features/events/BookButton';
 import { EventCard } from '@/features/events/EventCard';
 import { EventFiltersBar } from '@/features/events/EventFiltersBar';
 import { PAGE_SIZE, toApiFilters, useEventFilters } from '@/features/events/useEventFilters';
 import { api } from '@/lib/api/endpoints';
+import { type EventItem } from '@/lib/api/types';
 import { messageOf } from '@/lib/errors';
 import { pluralise } from '@/lib/format';
 
 export function EventsPage() {
   const { form, page, update, reset } = useEventFilters();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [selected, setSelected] = useState<EventItem | null>(null);
+
+  const startBooking = (event: EventItem) => {
+    if (user) setSelected(event);
+    else navigate('/login', { state: { from: location.pathname + location.search } });
+  };
   const filters = toApiFilters(form, page);
   const query = useQuery({
     queryKey: ['events', filters],
@@ -56,7 +71,11 @@ export function EventsPage() {
             </p>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {query.data.items.map((event) => (
-                <EventCard key={event.id} event={event} action={null} />
+                <EventCard
+                  key={event.id}
+                  event={event}
+                  action={<BookButton event={event} onBook={() => startBooking(event)} />}
+                />
               ))}
             </div>
             <Pagination
@@ -68,6 +87,8 @@ export function EventsPage() {
           </>
         )}
       </section>
+
+      {selected && <BookingDialog event={selected} onClose={() => setSelected(null)} />}
     </div>
   );
 }
