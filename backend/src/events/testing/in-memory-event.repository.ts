@@ -1,3 +1,5 @@
+import { type Page, type PageRequest } from '../../shared/application/page';
+import { type EventSearchCriteria } from '../application/event-search-criteria';
 import { type EventRepository } from '../application/event.repository';
 import { Event } from '../domain/event';
 import {
@@ -59,6 +61,17 @@ export class InMemoryEventRepository implements EventRepository {
     return Promise.resolve(this.eventsWithBookings.has(eventId));
   }
 
+  search(criteria: EventSearchCriteria, page: PageRequest): Promise<Page<Event>> {
+    const matches = [...this.rows.values()]
+      .filter((e) => matchesCriteria(e, criteria))
+      .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime() || a.id.localeCompare(b.id));
+    return Promise.resolve({
+      items: matches.slice(page.offset, page.offset + page.limit).map((e) => this.copy(e)!),
+      total: matches.length,
+      ...page,
+    });
+  }
+
   // ---- test controls -------------------------------------------------------------------
 
   /** Runs `hook` right before the next update is applied — e.g. a competing write. */
@@ -98,4 +111,8 @@ export class InMemoryEventRepository implements EventRepository {
   protected copy(event: Event | undefined): Event | null {
     return event ? Event.restore(event.snapshot()) : null;
   }
+}
+
+function matchesCriteria(event: Event, criteria: EventSearchCriteria): boolean {
+  return event.startsAt.getTime() > criteria.startsAfter.getTime();
 }

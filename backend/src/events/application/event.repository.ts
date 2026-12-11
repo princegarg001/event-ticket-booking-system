@@ -1,4 +1,6 @@
+import { type Page, type PageRequest } from '../../shared/application/page';
 import { type Event } from '../domain/event';
+import { type EventSearchCriteria } from './event-search-criteria';
 
 export const EVENT_REPOSITORY = Symbol('EventRepository');
 
@@ -17,4 +19,6 @@ export interface EventRepository {
   delete(event: Event): Promise<void>;
   /** True while any CONFIRMED booking exists for the event. */
   hasActiveBookings(eventId: string): Promise<boolean>;
+  /** Matching events ordered by start time (then id, for stable pages). */
+  search(criteria: EventSearchCriteria, page: PageRequest): Promise<Page<Event>>;
 }

@@ -1,8 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { type Event as EventRow } from '@prisma/client';
+import { type Event as EventRow, Prisma } from '@prisma/client';
+import { type Page, type PageRequest } from '../../shared/application/page';
 import { Money } from '../../shared/domain/money';
 import { isUniqueViolation } from '../../shared/infrastructure/prisma/prisma-errors';
 import { PrismaService } from '../../shared/infrastructure/prisma/prisma.service';
+import { type EventSearchCriteria } from '../application/event-search-criteria';
 import { type EventRepository } from '../application/event.repository';
 import { Event } from '../domain/event';
 import { EventCode } from '../domain/event-code';
@@ -67,11 +69,33 @@ export class PrismaEventRepository implements EventRepository {
     return booking !== null;
   }
 
+  async search(criteria: EventSearchCriteria, page: PageRequest): Promise<Page<Event>> {
+    const where = toWhere(criteria);
+    // REPEATABLE READ gives both statements one snapshot, so a page and its total always agree.
+    const [rows, total] = await this.prisma.$transaction(
+      [
+        this.prisma.event.findMany({
+          where,
+          orderBy: [{ startsAt: 'asc' }, { id: 'asc' }],
+          take: page.limit,
+          skip: page.offset,
+        }),
+        this.prisma.event.count({ where }),
+      ],
+      { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead },
+    );
+    return { items: rows.map(toDomain), total, ...page };
+  }
+
   /** A conditional write matched no row: either the event is gone or its version moved on. */
   private async explainMiss(id: string): Promise<Error> {
     const stillExists = (await this.prisma.event.count({ where: { id } })) > 0;
     return stillExists ? new EventConcurrentlyModifiedError() : new EventNotFoundError();
   }
+}
+
+function toWhere(criteria: EventSearchCriteria): Prisma.EventWhereInput {
+  return { startsAt: { gt: criteria.startsAfter } };
 }
 
 export function toDomain(row: EventRow): Event {
