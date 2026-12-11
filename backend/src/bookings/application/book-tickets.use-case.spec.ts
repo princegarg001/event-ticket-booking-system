@@ -38,7 +38,7 @@ describe('BookTickets', () => {
   it('stores the user, event, tickets, frozen price, total and a CONFIRMED status', async () => {
     const event = await seedEvent();
 
-    const view = await bookTickets.execute({ userId, eventId: event.id, tickets: 3 });
+    const { booking: view } = await bookTickets.execute({ userId, eventId: event.id, tickets: 3 });
 
     expect(view).toMatchObject({
       eventId: event.id,
@@ -89,7 +89,7 @@ describe('BookTickets', () => {
 
   it('keeps the original total when the event price changes later', async () => {
     const event = await seedEvent();
-    const booking = await bookTickets.execute({ userId, eventId: event.id, tickets: 2 });
+    const { booking } = await bookTickets.execute({ userId, eventId: event.id, tickets: 2 });
 
     await new UpdateEvent(events, clock).execute(event.id, { priceCents: 9900 });
 
@@ -105,7 +105,7 @@ describe('BookTickets', () => {
       new UpdateEvent(events, clock).execute(event.id, { priceCents: 3000 }).then(() => undefined),
     );
 
-    const view = await bookTickets.execute({ userId, eventId: event.id, tickets: 2 });
+    const { booking: view } = await bookTickets.execute({ userId, eventId: event.id, tickets: 2 });
 
     expect(view).toMatchObject({ unitPriceCents: 3000, totalCents: 6000 });
   });

@@ -1,4 +1,4 @@
-import { ConcurrencyConflictError } from '../../shared/domain/domain-error';
+import { ConcurrencyConflictError, DomainError } from '../../shared/domain/domain-error';
 
 /**
  * The atomic seat reservation found the event changed since it was read (fewer seats,
@@ -9,5 +9,24 @@ export class SeatReservationConflictError extends ConcurrencyConflictError {
 
   constructor() {
     super('Seat availability changed while booking; please retry');
+  }
+}
+
+export class IdempotencyKeyReusedError extends DomainError {
+  readonly kind = 'rule_violation';
+  readonly code = 'IDEMPOTENCY_KEY_REUSED';
+
+  constructor() {
+    super('This Idempotency-Key was already used for a different booking request');
+  }
+}
+
+/** Raised by persistence when (user, idempotency key) already exists. Never reaches clients. */
+export class DuplicateIdempotencyKeyError extends DomainError {
+  readonly kind = 'conflict';
+  readonly code = 'DUPLICATE_IDEMPOTENCY_KEY';
+
+  constructor() {
+    super('A booking with this idempotency key already exists');
   }
 }

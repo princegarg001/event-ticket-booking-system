@@ -1,7 +1,10 @@
 import { type InMemoryEventRepository } from '../../events/testing/in-memory-event.repository';
 import { type BookingRepository } from '../application/booking.repository';
 import { Booking } from '../domain/booking';
-import { SeatReservationConflictError } from '../domain/booking.errors';
+import {
+  DuplicateIdempotencyKeyError,
+  SeatReservationConflictError,
+} from '../domain/booking.errors';
 
 type Hook = () => Promise<void>;
 
@@ -14,6 +17,8 @@ export class InMemoryBookingRepository implements BookingRepository {
 
   async placeWithSeatReservation(booking: Booking): Promise<void> {
     await this.beforeReservationHooks.shift()?.();
+    const key = booking.idempotencyKey;
+    if (key && this.findByKey(booking.userId, key)) throw new DuplicateIdempotencyKeyError();
     this.events.mutate(booking.eventId, (event) => {
       if (!event || !event.price.equals(booking.unitPrice))
         throw new SeatReservationConflictError();
@@ -29,6 +34,15 @@ export class InMemoryBookingRepository implements BookingRepository {
   findById(id: string): Promise<Booking | null> {
     const row = this.rows.get(id);
     return Promise.resolve(row ? Booking.restore(row.snapshot()) : null);
+  }
+
+  findByIdempotencyKey(userId: string, key: string): Promise<Booking | null> {
+    const row = this.findByKey(userId, key);
+    return Promise.resolve(row ? Booking.restore(row.snapshot()) : null);
+  }
+
+  private findByKey(userId: string, key: string): Booking | undefined {
+    return [...this.rows.values()].find((b) => b.userId === userId && b.idempotencyKey === key);
   }
 
   count(): number {

@@ -1,10 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { type Booking as BookingRow } from '@prisma/client';
 import { Money } from '../../shared/domain/money';
+import { isUniqueViolation } from '../../shared/infrastructure/prisma/prisma-errors';
 import { PrismaService } from '../../shared/infrastructure/prisma/prisma.service';
 import { type BookingRepository } from '../application/booking.repository';
 import { Booking } from '../domain/booking';
-import { SeatReservationConflictError } from '../domain/booking.errors';
+import {
+  DuplicateIdempotencyKeyError,
+  SeatReservationConflictError,
+} from '../domain/booking.errors';
 import { TicketCount } from '../domain/ticket-count';
 
 @Injectable()
@@ -38,8 +42,18 @@ export class PrismaBookingRepository implements BookingRepository {
       SELECT ${b.id}::uuid, ${b.userId}::uuid, reserved.id, ${b.tickets.value}::int,
              ${b.unitPrice.cents}::int, ${b.total.cents}::int, 'CONFIRMED'::"BookingStatus",
              ${b.idempotencyKey}::varchar, ${b.createdAt}::timestamptz
-        FROM reserved`;
+        FROM reserved`.catch((error: unknown) => {
+      // The only unique index a new booking can hit is (user_id, idempotency_key).
+      throw isUniqueViolation(error) ? new DuplicateIdempotencyKeyError() : error;
+    });
     if (inserted !== 1) throw new SeatReservationConflictError();
+  }
+
+  async findByIdempotencyKey(userId: string, key: string): Promise<Booking | null> {
+    const row = await this.prisma.booking.findUnique({
+      where: { userId_idempotencyKey: { userId, idempotencyKey: key } },
+    });
+    return row ? toDomain(row) : null;
   }
 
   async findById(id: string): Promise<Booking | null> {
