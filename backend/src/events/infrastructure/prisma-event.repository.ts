@@ -94,8 +94,27 @@ export class PrismaEventRepository implements EventRepository {
   }
 }
 
-function toWhere(criteria: EventSearchCriteria): Prisma.EventWhereInput {
-  return { startsAt: { gt: criteria.startsAfter } };
+function toWhere(c: EventSearchCriteria): Prisma.EventWhereInput {
+  // `contains` + insensitive compiles to ILIKE, which the pg_trgm GIN indexes serve.
+  const text = (value?: string) =>
+    value === undefined
+      ? undefined
+      : { contains: escapeLike(value), mode: Prisma.QueryMode.insensitive };
+  return {
+    startsAt: { gt: c.startsAfter, gte: c.from, lte: c.to },
+    name: text(c.name),
+    venue: text(c.venue),
+    category: c.category?.toLowerCase(),
+    priceCents: { gte: c.minPriceCents, lte: c.maxPriceCents },
+  };
+}
+
+/**
+ * Prisma passes `contains` straight into a LIKE pattern without escaping, so a search for "%"
+ * would match everything. Escape the LIKE metacharacters (backslash is PostgreSQL's default).
+ */
+function escapeLike(value: string): string {
+  return value.replace(/[\\%_]/g, (char) => `\\${char}`);
 }
 
 export function toDomain(row: EventRow): Event {

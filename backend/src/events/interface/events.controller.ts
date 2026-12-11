@@ -14,12 +14,12 @@ import {
 import { Public } from '../../auth/interface/public.decorator';
 import { Roles } from '../../auth/interface/roles.decorator';
 import { type Page } from '../../shared/application/page';
-import { PageQueryDto } from '../../shared/interface/page-query.dto';
+import { SearchEventsQuery } from './dto/search-events.query';
 import { CreateEvent } from '../application/create-event.use-case';
 import { DeleteEvent } from '../application/delete-event.use-case';
 import { type EventView } from '../application/event.view';
 import { GetEvent } from '../application/get-event.use-case';
-import { ListEvents } from '../application/list-events.use-case';
+import { SearchEvents } from '../application/search-events.use-case';
 import { UpdateEvent } from '../application/update-event.use-case';
 import { CreateEventDto } from './dto/create-event.dto';
 import { UpdateEventDto } from './dto/update-event.dto';
@@ -27,7 +27,7 @@ import { UpdateEventDto } from './dto/update-event.dto';
 @Controller('events')
 export class EventsController {
   constructor(
-    private readonly listEvents: ListEvents,
+    private readonly searchEvents: SearchEvents,
     private readonly getEvent: GetEvent,
     private readonly createEvent: CreateEvent,
     private readonly updateEvent: UpdateEvent,
@@ -36,8 +36,8 @@ export class EventsController {
 
   @Public()
   @Get()
-  list(@Query() query: PageQueryDto): Promise<Page<EventView>> {
-    return this.listEvents.execute(query.toPageRequest());
+  search(@Query() query: SearchEventsQuery): Promise<Page<EventView>> {
+    return this.searchEvents.execute(query.toFilters(), query.toPageRequest());
   }
 
   @Public()

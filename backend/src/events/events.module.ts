@@ -4,7 +4,7 @@ import { CreateEvent } from './application/create-event.use-case';
 import { DeleteEvent } from './application/delete-event.use-case';
 import { EVENT_REPOSITORY, type EventRepository } from './application/event.repository';
 import { GetEvent } from './application/get-event.use-case';
-import { ListEvents } from './application/list-events.use-case';
+import { SearchEvents } from './application/search-events.use-case';
 import { UpdateEvent } from './application/update-event.use-case';
 import { PrismaEventRepository } from './infrastructure/prisma-event.repository';
 import { EventsController } from './interface/events.controller';
@@ -16,9 +16,9 @@ const withRepoAndClock = [EVENT_REPOSITORY, CLOCK];
   providers: [
     { provide: EVENT_REPOSITORY, useClass: PrismaEventRepository },
     {
-      provide: ListEvents,
+      provide: SearchEvents,
       inject: withRepoAndClock,
-      useFactory: (events: EventRepository, clock: Clock) => new ListEvents(events, clock),
+      useFactory: (events: EventRepository, clock: Clock) => new SearchEvents(events, clock),
     },
     {
       provide: GetEvent,

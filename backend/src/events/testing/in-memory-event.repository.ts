@@ -113,6 +113,18 @@ export class InMemoryEventRepository implements EventRepository {
   }
 }
 
-function matchesCriteria(event: Event, criteria: EventSearchCriteria): boolean {
-  return event.startsAt.getTime() > criteria.startsAfter.getTime();
+function matchesCriteria(event: Event, c: EventSearchCriteria): boolean {
+  const startsAt = event.startsAt.getTime();
+  const includes = (haystack: string, needle?: string) =>
+    needle === undefined || haystack.toLowerCase().includes(needle.toLowerCase());
+  return (
+    startsAt > c.startsAfter.getTime() &&
+    includes(event.name, c.name) &&
+    includes(event.venue, c.venue) &&
+    (c.category === undefined || event.category === c.category.toLowerCase()) &&
+    (c.from === undefined || startsAt >= c.from.getTime()) &&
+    (c.to === undefined || startsAt <= c.to.getTime()) &&
+    (c.minPriceCents === undefined || event.price.cents >= c.minPriceCents) &&
+    (c.maxPriceCents === undefined || event.price.cents <= c.maxPriceCents)
+  );
 }

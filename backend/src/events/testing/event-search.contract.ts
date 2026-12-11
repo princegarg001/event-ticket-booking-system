@@ -1,3 +1,4 @@
+import { Money } from '../../shared/domain/money';
 import { type EventSearchCriteria } from '../application/event-search-criteria';
 import { type EventRepository } from '../application/event.repository';
 import { anEvent } from './event-builder';
@@ -56,7 +57,6 @@ export function describeEventSearchContract(
       repo = await setup();
       for (const f of Object.values(fixtures)) {
         const { price, startsAt, ...rest } = f;
-        const { Money } = await import('../../shared/domain/money');
         await repo.create(
           anEvent({ ...rest, startsAt: new Date(startsAt), price: Money.ofCents(price) }),
         );
@@ -123,6 +123,7 @@ export function describeEventSearchContract(
     it('treats LIKE wildcards in the query as literal characters', async () => {
       expect(await names({ name: '%' })).toEqual([]);
       expect(await names({ venue: '_' })).toEqual([]);
+      expect(await names({ name: '\\' })).toEqual([]);
     });
   });
 }
