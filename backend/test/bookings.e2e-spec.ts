@@ -132,3 +132,65 @@ describe('Booking tickets (HTTP + PostgreSQL)', () => {
     expect(sold._sum.ticketCount).toBe(10);
   });
 });
+
+describe('Idempotent booking over HTTP', () => {
+  let t: TestApp;
+  let user: Session;
+  let eventId: string;
+
+  beforeAll(async () => {
+    t = await createTestApp();
+  });
+  beforeEach(async () => {
+    await resetDatabase(t.prisma);
+    const admin = await signUp(t, 'ADMIN');
+    user = await signUp(t, 'USER');
+    eventId = (
+      await t
+        .http()
+        .post('/events')
+        .set('Authorization', admin.authorization)
+        .send(eventPayload({ totalSeats: 10 }))
+        .expect(201)
+    ).body.id;
+  });
+  afterAll(() => t.app.close());
+
+  const book = (key: string, tickets = 2) =>
+    t
+      .http()
+      .post('/bookings')
+      .set('Authorization', user.authorization)
+      .set('Idempotency-Key', key)
+      .send({ eventId, tickets });
+
+  it('replays the original response for a retried request', async () => {
+    const first = await book('retry-me').expect(201);
+    const retry = await book('retry-me').expect(201);
+
+    expect(retry.headers['idempotent-replayed']).toBe('true');
+    expect(first.headers['idempotent-replayed']).toBe('false');
+    expect(retry.body).toEqual(first.body);
+    expect(await t.prisma.booking.count()).toBe(1);
+  });
+
+  it('creates exactly one booking for simultaneous duplicates', async () => {
+    const responses = await Promise.all(Array.from({ length: 6 }, () => book('double-click')));
+
+    expect(responses.every((r) => r.status === 201)).toBe(true);
+    expect(new Set(responses.map((r) => r.body.id)).size).toBe(1);
+    const event = await t.prisma.event.findUniqueOrThrow({ where: { id: eventId } });
+    expect(event.availableSeats).toBe(8);
+  });
+
+  it('returns 422 when a key is reused for a different request', async () => {
+    await book('k', 2).expect(201);
+    const res = await book('k', 3).expect(422);
+    expect(res.body.code).toBe('IDEMPOTENCY_KEY_REUSED');
+  });
+
+  it('rejects a malformed key', async () => {
+    await book('x'.repeat(101)).expect(400);
+    await book('has spaces').expect(400);
+  });
+});
