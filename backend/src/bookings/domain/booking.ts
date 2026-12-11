@@ -1,6 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import { type Event } from '../../events/domain/event';
 import { type Money } from '../../shared/domain/money';
+import {
+  BookingAlreadyCancelledError,
+  CancellationWindowClosedError,
+  NotBookingOwnerError,
+} from './booking.errors';
 import { type TicketCount } from './ticket-count';
 
 export type BookingStatus = 'CONFIRMED' | 'CANCELLED';
@@ -81,6 +86,18 @@ export class Booking {
   }
   get idempotencyKey(): string | null {
     return this.props.idempotencyKey;
+  }
+
+  /**
+   * Cancels on behalf of `requesterId`. Order matters: ownership first (do not reveal state
+   * to strangers), then the one-way status transition, then the time window.
+   */
+  cancel(requesterId: string, eventStartsAt: Date, now: Date): void {
+    if (requesterId !== this.props.userId) throw new NotBookingOwnerError();
+    if (this.props.status === 'CANCELLED') throw new BookingAlreadyCancelledError();
+    if (eventStartsAt.getTime() <= now.getTime()) throw new CancellationWindowClosedError();
+    this.props.status = 'CANCELLED';
+    this.props.cancelledAt = now;
   }
 
   snapshot(): BookingProps {

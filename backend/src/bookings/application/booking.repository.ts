@@ -11,6 +11,12 @@ export interface BookingRepository {
    *  - DuplicateIdempotencyKeyError when the user already used `booking.idempotencyKey`.
    */
   placeWithSeatReservation(booking: Booking): Promise<void>;
+  /**
+   * Persists a booking that `Booking.cancel` has just cancelled and returns its seats to the
+   * event, atomically — only if the stored booking is still CONFIRMED and the event has not
+   * started at `booking.cancelledAt`. Throws BookingCancellationConflictError otherwise.
+   */
+  cancelWithSeatRelease(booking: Booking): Promise<void>;
   findById(id: string): Promise<Booking | null>;
   findByIdempotencyKey(userId: string, key: string): Promise<Booking | null>;
 }

@@ -6,6 +6,7 @@ import { PrismaService } from '../../shared/infrastructure/prisma/prisma.service
 import { type BookingRepository } from '../application/booking.repository';
 import { Booking } from '../domain/booking';
 import {
+  BookingCancellationConflictError,
   DuplicateIdempotencyKeyError,
   SeatReservationConflictError,
 } from '../domain/booking.errors';
@@ -47,6 +48,35 @@ export class PrismaBookingRepository implements BookingRepository {
       throw isUniqueViolation(error) ? new DuplicateIdempotencyKeyError() : error;
     });
     if (inserted !== 1) throw new SeatReservationConflictError();
+  }
+
+  /**
+   * Also ONE statement: the booking flips to CANCELLED only while it is still CONFIRMED and
+   * its event has not started, and the seats go back only for the row that actually flipped.
+   * Two simultaneous cancels serialise on the booking row; the loser matches nothing, so the
+   * seats are returned exactly once.
+   */
+  async cancelWithSeatRelease(booking: Booking): Promise<void> {
+    const b = booking.snapshot();
+    const released = await this.prisma.$executeRaw`
+      WITH cancelled AS (
+        UPDATE bookings
+           SET status = 'CANCELLED'::"BookingStatus",
+               cancelled_at = ${b.cancelledAt}::timestamptz
+          FROM events
+         WHERE bookings.id = ${b.id}::uuid
+           AND bookings.status = 'CONFIRMED'::"BookingStatus"
+           AND events.id = bookings.event_id
+           AND events.starts_at > ${b.cancelledAt}::timestamptz
+        RETURNING bookings.event_id, bookings.ticket_count
+      )
+      UPDATE events
+         SET available_seats = events.available_seats + cancelled.ticket_count,
+             version         = events.version + 1,
+             updated_at      = now()
+        FROM cancelled
+       WHERE events.id = cancelled.event_id`;
+    if (released !== 1) throw new BookingCancellationConflictError();
   }
 
   async findByIdempotencyKey(userId: string, key: string): Promise<Booking | null> {

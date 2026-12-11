@@ -104,6 +104,15 @@ export class Event {
     return this.props.price;
   }
 
+  /** Returns seats from a cancelled booking. */
+  releaseSeats(tickets: TicketCount, now: Date): void {
+    if (this.hasStarted(now)) throw new EventAlreadyStartedError();
+    this.props.availableSeats = Math.min(
+      this.props.totalSeats,
+      this.props.availableSeats + tickets.value,
+    );
+  }
+
   /** Grows capacity; the new seats are immediately available. */
   addSeats(count: number, now: Date): void {
     if (this.hasStarted(now)) throw new EventAlreadyStartedError();

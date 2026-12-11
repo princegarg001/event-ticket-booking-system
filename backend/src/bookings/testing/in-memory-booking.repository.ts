@@ -2,6 +2,7 @@ import { type InMemoryEventRepository } from '../../events/testing/in-memory-eve
 import { type BookingRepository } from '../application/booking.repository';
 import { Booking } from '../domain/booking';
 import {
+  BookingCancellationConflictError,
   DuplicateIdempotencyKeyError,
   SeatReservationConflictError,
 } from '../domain/booking.errors';
@@ -12,6 +13,7 @@ type Hook = () => Promise<void>;
 export class InMemoryBookingRepository implements BookingRepository {
   private readonly rows = new Map<string, Booking>();
   private beforeReservationHooks: Hook[] = [];
+  private beforeCancellationHooks: Hook[] = [];
 
   constructor(private readonly events: InMemoryEventRepository) {}
 
@@ -26,6 +28,20 @@ export class InMemoryBookingRepository implements BookingRepository {
         event.book(booking.tickets, booking.createdAt);
       } catch {
         throw new SeatReservationConflictError();
+      }
+    });
+    this.rows.set(booking.id, Booking.restore(booking.snapshot()));
+  }
+
+  async cancelWithSeatRelease(booking: Booking): Promise<void> {
+    await this.beforeCancellationHooks.shift()?.();
+    const stored = this.rows.get(booking.id);
+    if (!stored || stored.status !== 'CONFIRMED') throw new BookingCancellationConflictError();
+    this.events.mutate(booking.eventId, (event) => {
+      try {
+        event!.releaseSeats(booking.tickets, booking.cancelledAt!);
+      } catch {
+        throw new BookingCancellationConflictError();
       }
     });
     this.rows.set(booking.id, Booking.restore(booking.snapshot()));
@@ -47,6 +63,10 @@ export class InMemoryBookingRepository implements BookingRepository {
 
   count(): number {
     return this.rows.size;
+  }
+
+  beforeNextCancellation(hook: Hook): void {
+    this.beforeCancellationHooks.push(hook);
   }
 
   beforeNextReservation(hook: Hook): void {
