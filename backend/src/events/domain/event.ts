@@ -1,0 +1,110 @@
+import { randomUUID } from 'node:crypto';
+import { InvalidValueError } from '../../shared/domain/domain-error';
+import { type Money } from '../../shared/domain/money';
+import { type EventCode } from './event-code';
+
+export interface NewEventProps {
+  code: EventCode;
+  name: string;
+  description: string;
+  venue: string;
+  category: string;
+  startsAt: Date;
+  price: Money;
+  totalSeats: number;
+}
+
+export interface EventProps extends NewEventProps {
+  id: string;
+  availableSeats: number;
+  /** Incremented on every change; persistence uses it for optimistic concurrency control. */
+  version: number;
+}
+
+/**
+ * Aggregate root for an event and its seat inventory. Every time-dependent rule takes `now`
+ * as an argument, so the domain stays pure and the tests deterministic.
+ */
+export class Event {
+  private constructor(private props: EventProps) {}
+
+  static create(input: NewEventProps, now: Date): Event {
+    assertSeatCount(input.totalSeats, 'Total seats');
+    if (input.startsAt.getTime() <= now.getTime()) {
+      throw new InvalidValueError('An event must start in the future');
+    }
+    return new Event({
+      ...normalise(input),
+      id: randomUUID(),
+      availableSeats: input.totalSeats,
+      version: 0,
+    });
+  }
+
+  static restore(props: EventProps): Event {
+    return new Event({ ...props });
+  }
+
+  get id(): string {
+    return this.props.id;
+  }
+  get code(): EventCode {
+    return this.props.code;
+  }
+  get name(): string {
+    return this.props.name;
+  }
+  get description(): string {
+    return this.props.description;
+  }
+  get venue(): string {
+    return this.props.venue;
+  }
+  get category(): string {
+    return this.props.category;
+  }
+  get startsAt(): Date {
+    return this.props.startsAt;
+  }
+  get price(): Money {
+    return this.props.price;
+  }
+  get totalSeats(): number {
+    return this.props.totalSeats;
+  }
+  get availableSeats(): number {
+    return this.props.availableSeats;
+  }
+  get version(): number {
+    return this.props.version;
+  }
+
+  hasStarted(now: Date): boolean {
+    return this.props.startsAt.getTime() <= now.getTime();
+  }
+}
+
+function normalise<T extends Pick<NewEventProps, 'name' | 'venue' | 'category' | 'description'>>(
+  input: T,
+): T {
+  return {
+    ...input,
+    name: requireText(input.name, 'Name'),
+    venue: requireText(input.venue, 'Venue'),
+    // Stored lower-case so category filters are exact, index-friendly matches.
+    category: requireText(input.category, 'Category').toLowerCase(),
+    description: input.description.trim(),
+  };
+}
+
+function requireText(value: string, label: string): string {
+  const trimmed = value.trim();
+  if (trimmed.length === 0) throw new InvalidValueError(`${label} must not be blank`);
+  return trimmed;
+}
+
+function assertSeatCount(value: number, label: string): void {
+  if (!Number.isSafeInteger(value) || value < 0) {
+    throw new InvalidValueError(`${label} must be a non-negative whole number`);
+  }
+}
