@@ -1,0 +1,22 @@
+# <type>(<scope>): <subject>   <-- imperative, lower-case, <= 72 chars
+#
+#   type:  test | feat | refactor | fix | chore | docs | ci | perf | style
+#   e.g.   test(booking): reject booking over available seats
+#
+# ----------------------------------------------------------------------
+# Body (optional): what changed and WHY. Wrap at 72 columns.
+#
+#
+# ----------------------------------------------------------------------
+# AI TRANSPARENCY (required by the assessment, per-commit):
+#   If an AI tool helped with THIS commit, leave two blank lines after the
+#   body, then uncomment ONE trailer below and set the real tool name.
+#   If you wrote this commit entirely yourself, delete the trailer.
+#
+#   Do NOT add "Generated with Claude Code", any emoji/logo, or session
+#   links. The commit author must be YOU (git config user.name/email).
+#
+#
+# Co-authored-by: Claude <AI@users.noreply.github.com>
+# Co-authored-by: Antigravity <AI@users.noreply.github.com>
+# Co-authored-by: GitHub Copilot <AI@users.noreply.github.com>
