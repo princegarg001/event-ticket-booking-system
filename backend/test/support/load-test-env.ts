@@ -14,4 +14,7 @@ export function loadTestEnv(): void {
   }
   process.env.JWT_SECRET ??= 'integration-test-secret-value';
   process.env.BCRYPT_SALT_ROUNDS = '4'; // hashing cost is irrelevant to behaviour under test
+  // Suites sign up many users from one IP; rate limiting has its own dedicated test.
+  process.env.THROTTLE_LIMIT ??= '100000';
+  process.env.AUTH_THROTTLE_LIMIT ??= '100000';
 }

@@ -11,6 +11,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Public } from '../../auth/interface/public.decorator';
 import { Roles } from '../../auth/interface/roles.decorator';
 import { type Page } from '../../shared/application/page';
@@ -26,6 +27,8 @@ import { AddSeatsDto } from './dto/add-seats.dto';
 import { CreateEventDto } from './dto/create-event.dto';
 import { UpdateEventDto } from './dto/update-event.dto';
 
+@ApiTags('events')
+@ApiBearerAuth()
 @Controller('events')
 export class EventsController {
   constructor(

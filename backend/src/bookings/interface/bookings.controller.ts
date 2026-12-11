@@ -11,6 +11,7 @@ import {
   Res,
 } from '@nestjs/common';
 import { type Response } from 'express';
+import { ApiBearerAuth, ApiHeader, ApiTags } from '@nestjs/swagger';
 import { type AuthenticatedUser, CurrentUser } from '../../auth/interface/current-user.decorator';
 import { BookTickets } from '../application/book-tickets.use-case';
 import { CancelBooking } from '../application/cancel-booking.use-case';
@@ -21,6 +22,8 @@ import { CreateBookingDto } from './dto/create-booking.dto';
 import { MyBookingsQuery } from './dto/my-bookings.query';
 import { IdempotencyKey } from './idempotency-key.decorator';
 
+@ApiTags('bookings')
+@ApiBearerAuth()
 @Controller('bookings')
 export class BookingsController {
   constructor(
@@ -38,6 +41,11 @@ export class BookingsController {
   }
 
   /** A replay answers exactly like the original (201 + same body), flagged by a header. */
+  @ApiHeader({
+    name: 'Idempotency-Key',
+    required: false,
+    description: 'Makes the request safe to retry: a repeat returns the original booking.',
+  })
   @Post()
   async book(
     @CurrentUser() user: AuthenticatedUser,
