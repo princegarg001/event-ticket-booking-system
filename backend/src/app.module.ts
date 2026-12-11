@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from './auth/auth.module';
+import { BookingsModule } from './bookings/bookings.module';
 import { validateEnv } from './config/env.schema';
 import { EventsModule } from './events/events.module';
 import { SharedModule } from './shared/shared.module';
@@ -11,6 +12,7 @@ import { SharedModule } from './shared/shared.module';
     SharedModule,
     AuthModule,
     EventsModule,
+    BookingsModule,
   ],
 })
 export class AppModule {}
