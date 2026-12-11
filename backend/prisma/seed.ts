@@ -21,10 +21,13 @@ const users: Array<{ email: string; name: string; password: string; role: Role }
   { email: 'user@example.com', name: 'Uma User', password: 'User1234!', role: 'USER' },
 ];
 
+const IST_OFFSET_MS = 330 * 60_000; // the demo venues are in India (UTC+05:30)
+
+/** `days` from today at `hour` local venue time. */
 const at = (days: number, hour: number) => {
   const d = new Date(Date.now() + days * DAY);
   d.setUTCHours(hour, 0, 0, 0);
-  return d;
+  return new Date(d.getTime() - IST_OFFSET_MS);
 };
 
 const events = [
