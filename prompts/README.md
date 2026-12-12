@@ -1,22 +1,31 @@
 # prompts/
 
-This folder holds the **complete, unedited AI chat history** for this assessment, as required by the brief.
+The complete AI chat history for this assessment, stored raw as the brief requires.
 
-Rules (from the assessment):
-- Save **every** session you used while building this project.
-- Store it **raw**, exactly as the tool exports it (`.md`, `.json`, `.jsonl`, `.txt`) or as public share links.
-- **Do not** summarise, edit, or convert the history — edited history may lead to rejection.
-- You **may** redact credentials, personal information, and local file paths — nothing else.
-- If a tool cannot export, paste a complete copy of each conversation into a file here and name the tool.
+| File | What it is |
+|---|---|
+| `01-claude-code-session.jsonl` | The whole Claude Code session: every prompt, reply, tool call and tool result, from the first message to submission |
+| `01-claude-code-session.subagent-*.jsonl` | A helper agent that session started (it read Render's Blueprint documentation) |
 
-Suggested naming:
+**Tool:** Claude Code (Anthropic), run in VS Code. All of the work happened in one session. When the
+conversation grew long, Claude Code summarised the earlier part and carried on in the same session,
+so those summaries are in the log too.
 
-```
-prompts/
-  01-planning-and-api-design.md
-  02-auth-milestone.md
-  03-booking-rules.md
-  ...
-```
+**Format:** these are Claude Code's own session files, copied as they are. Each line is one JSON
+record. Records with `"type":"user"` and `"type":"assistant"` are the conversation, in order. The
+other record types are Claude Code's bookkeeping.
 
-Keep this consistent with your commit co-author trailers and the "My AI Usage" section in the root README.
+## Redactions
+
+The brief allows redacting credentials and personal details, and nothing else was changed. Each
+redacted value was replaced in place with a marker:
+
+| Marker | Replaces |
+|---|---|
+| `[REDACTED-PASSWORD]` | the database password, pasted into the chat while setting up Supabase |
+| `[REDACTED-PROJECT-REF]` | the Supabase project identifier, which names the database host |
+| `[REDACTED-EMAIL]` | my personal email address |
+| `[REDACTED-ACCOUNT-ID]` | the Anthropic account and organisation IDs in the session metadata |
+
+Each file was checked to still be valid JSON Lines after redaction. `JWT_SECRET` values in the log
+are test placeholders (for example `ci-only-secret-not-used-anywhere-else`), not real secrets.

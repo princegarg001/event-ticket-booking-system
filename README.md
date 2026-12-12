@@ -244,11 +244,21 @@ which is the point of working test-first with an AI:
 - Reviewing screenshots of the running app exposed an overflowing mobile nav, a full-screen
   filter panel on phones, and seed times stored in UTC — all fixed.
 
-<!-- TODO(you): add your own reflection here, in your own words — what sped up, what you
-     rejected or rewrote, what you learned about using AI responsibly inside a TDD workflow. -->
+**Reflection:**
 
-The complete, unedited AI chat history for this assessment is in the [`prompts/`](./prompts)
-folder.
+My approach started with research, not code. Before building anything, I used AI to
+deep-dive into how a project like this should be planned and executed, and then iterated
+on that plan to make it as optimised as I could. From there, Claude became a thinking
+partner at each step — I leaned on it to weigh decisions, and especially to talk through
+the points where I felt a choice needed deeper discussion before I committed to it. I
+reviewed everything it produced rather than taking it at face value, so the final
+decisions and the understanding behind them stayed mine. My takeaway is a clear belief:
+used deliberately, AI doesn't replace the engineer — it helps us build more scalable
+solutions and genuinely sharpens the way we think.
+
+The complete AI chat history for this assessment is in the [`prompts/`](./prompts) folder, raw.
+Only credentials and personal details are redacted; [`prompts/README.md`](prompts/README.md) lists
+exactly what.
 
 ## License
 
