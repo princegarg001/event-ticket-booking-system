@@ -3,8 +3,15 @@
 > A full-stack, test-driven event ticket booking platform built for the Incubyte Software
 > Craftsperson assessment.
 
-**Documentation:** https://princegarg001.github.io/event-ticket-booking-system/ ·
-**Live demo:** _deploys from `render.yaml`; see [Deployment](#deployment)_
+| | |
+|---|---|
+| **Live app** | https://ticketly-web.onrender.com |
+| **Live API** | https://ticketly-api-24qj.onrender.com ([OpenAPI docs](https://ticketly-api-24qj.onrender.com/api/docs)) |
+| **Documentation** | https://princegarg001.github.io/event-ticket-booking-system/ |
+| **Demo logins** | admin `admin@example.com` / `Admin123!` · customer `user@example.com` / `User1234!` |
+
+> Hosted on free plans: the first request after a quiet period wakes the API, which can take
+> up to a minute.
 
 ![Upcoming events](docs/screenshots/01-events.png)
 

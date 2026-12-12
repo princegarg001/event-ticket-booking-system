@@ -13,6 +13,9 @@ hero:
       text: Architecture overview
       link: /architecture/overview
     - theme: alt
+      text: Live demo
+      link: https://ticketly-web.onrender.com
+    - theme: alt
       text: The booking race, explained
       link: /flows/booking
     - theme: alt

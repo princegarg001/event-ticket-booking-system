@@ -48,7 +48,7 @@ test-first, like any other bug.
 
 <!-- commits:S8 -->
 
-22 commits.
+26 commits.
 
 | Commit | When | Type | Message |
 |---|---|---|---|
@@ -74,6 +74,10 @@ test-first, like any other bug.
 | `e8630ed` | 12 Dec 18:09 | <span class="phase phase--chore">docs</span> | docs: use the real repository url in the clone instructions |
 | `e90a593` | 12 Dec 18:16 | <span class="phase phase--red">test</span> | test(backend): every table has row-level security enabled |
 | `6216f81` | 12 Dec 18:17 | <span class="phase phase--green">feat</span> | feat(db): enable row-level security on every table |
+| `b2b8d19` | 12 Dec 18:20 | <span class="phase phase--chore">chore</span> | chore(deploy): host the database on supabase instead of render |
+| `fb6412c` | 12 Dec 18:20 | <span class="phase phase--chore">docs</span> | docs: supabase deployment guide, ADR-012 and row-level security |
+| `a8b14d2` | 12 Dec 18:50 | <span class="phase phase--red">test</span> | test(e2e): leave no trace and allow for a remote site's latency |
+| `fd31619` | 12 Dec 18:50 | <span class="phase phase--refactor">perf</span> | perf(deploy): bcrypt cost 10 on the free 0.1-cpu instance |
 
 <!-- /commits -->
 
