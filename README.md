@@ -3,7 +3,8 @@
 > A full-stack, test-driven event ticket booking platform built for the Incubyte Software
 > Craftsperson assessment.
 
-**Live demo:** _not deployed yet — see [Deployment](#deployment)_
+**Documentation:** https://princegarg001.github.io/event-ticket-booking-system/ ·
+**Live demo:** _deploys from `render.yaml`; see [Deployment](#deployment)_
 
 ![Upcoming events](docs/screenshots/01-events.png)
 
@@ -23,10 +24,26 @@
   mapped to 400/401/403/404/409/422 in a single place.
 - **Defence in depth.** Database `CHECK` constraints and unique indexes back every rule, so
   even a buggy code path cannot store negative seats or a wrong total.
-- **Tested at every level:** 187 backend tests (unit + PostgreSQL integration), 64 frontend
+- **Tested at every level:** 193 backend tests (unit + PostgreSQL integration), 89 frontend
   tests, and a Playwright journey across the real stack. Coverage gates in CI.
 
-The design and its trade-offs are written up in **[docs/architecture.md](docs/architecture.md)**.
+## Documentation
+
+The full documentation is a **VitePress site** in [`docs/`](docs). It has Mermaid architecture views,
+sequence diagrams for every concurrency-critical flow, the sprint plan, and decision records.
+
+```bash
+cd docs && npm install && npm run dev
+```
+
+| Start here | |
+|---|---|
+| [System overview](docs/architecture/overview.md) | containers, request pipeline, quality attributes |
+| [Booking under concurrency](docs/flows/booking.md) | why the system cannot oversell, step by step |
+| [Domain](docs/architecture/domain.md) · [Data model](docs/architecture/data-model.md) | aggregates, invariants, constraints, indexes |
+| [API](docs/api/endpoints.md) · [Error contract](docs/api/errors.md) | endpoints and every error code |
+| [Sprints](docs/delivery/sprints.md) | nine sprints with goals, stories, acceptance criteria and commits |
+| [Decisions](docs/decisions/index.md) | ADRs and trade-offs |
 
 ## Features
 
@@ -140,13 +157,13 @@ npm run test:e2e            # Playwright: starts API + web app, needs a seeded d
 
 ## Test report
 
-Full numbers and how to regenerate them: **[docs/test-report.md](docs/test-report.md)**.
+Full numbers and how to regenerate them: **[docs/quality/test-report.md](docs/quality/test-report.md)**.
 
 | Suite | Tests | Coverage (lines) |
 |---|---|---|
-| Backend — unit (domain, use cases, guards, filters) | 115 | merged with integration below |
-| Backend — integration (HTTP + PostgreSQL) | 72 | **97.9%** lines, 97% statements |
-| Frontend — components, pages, client | 64 | **93%** lines |
+| Backend — unit (domain, use cases, guards, filters) | 119 | merged with integration below |
+| Backend — integration (HTTP + PostgreSQL) | 74 | **97.9%** lines, 97% statements |
+| Frontend — components, pages, client | 89 | **97.1%** lines |
 | End to end — Playwright (full stack) | 1 journey | — |
 
 ---
@@ -167,16 +184,22 @@ frontend/src/
 ```
 
 Dependencies point inward: `interface → application → domain`; `infrastructure` implements the
-ports the inner layers declare. See [docs/architecture.md](docs/architecture.md) for the
-concurrency design, the error contract, the data model and indexes, and the trade-offs.
+ports the inner layers declare. See [Hexagonal modules](docs/architecture/modules.md) and the
+[flows](docs/flows/booking.md) for the concurrency design.
 
 ## Deployment
 
-- **API + database:** `render.yaml` is a Render Blueprint (Dockerized API, managed PostgreSQL 16,
-  generated `JWT_SECRET`, `/health` check). The image applies pending migrations on start.
-  Run `npm run seed` once against the new database for demo data.
-- **Frontend:** `frontend/vercel.json` (SPA rewrites, security headers, immutable asset
-  caching). Set `VITE_API_URL` to the API URL, then set the API's `CORS_ORIGIN` to the Vercel URL.
+- **Everything on Render:** `render.yaml` is a Blueprint for PostgreSQL 16, the Dockerized API
+  (generated `JWT_SECRET`, `/health` check, migrations applied on start) and the web app as a
+  static site (SPA rewrites, security headers, immutable assets). In Render: **New → Blueprint →**
+  this repository. When asked, set `CORS_ORIGIN` (API) to the web app's URL and `VITE_API_URL`
+  (web) to the API's URL. Then load demo data once from your machine:
+  `DATABASE_URL=<External Database URL> npm run seed` in `backend/`.
+- **Docs:** the VitePress site deploys to GitHub Pages on every push to `main`
+  (`.github/workflows/docs.yml`).
+- **Alternative frontend host:** `frontend/vercel.json` gives the same setup on Vercel.
+
+Details: [docs/operations/deployment.md](docs/operations/deployment.md).
 
 ---
 
@@ -194,7 +217,7 @@ concurrency design, the error contract, the data model and indexes, and the trad
   trailer, as the commit template requires.
 - The concurrency design (single guarded statements for booking and cancellation, optimistic
   versioning for admin edits, idempotency keys) and the error contract were chosen during this
-  work and are documented in `docs/architecture.md`.
+  work and are recorded as [ADRs](docs/decisions/index.md).
 
 **Where the AI was wrong, and how it was caught:** the tests and tooling did the catching —
 which is the point of working test-first with an AI:
