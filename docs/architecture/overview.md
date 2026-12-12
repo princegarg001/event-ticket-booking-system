@@ -31,7 +31,7 @@ flowchart TB
 |---|---|---|
 | Web app | React 18, Vite 6, Tailwind, TanStack Query 5, React Hook Form + Zod | UI, client validation, caching, one idempotency key per booking attempt |
 | API | NestJS 11, TypeScript strict, Prisma 6, class-validator, zod config | Auth, rules, use cases, error contract, rate limits, OpenAPI |
-| Database | PostgreSQL 16 with `pg_trgm` | Source of truth; CHECK constraints, unique indexes, row locks |
+| Database | PostgreSQL with `pg_trgm` (Supabase in production, 16 locally and in CI) | Source of truth; CHECK constraints, unique indexes, row locks, RLS against hosted REST access |
 
 ```mermaid Containers and what crosses each boundary
 flowchart LR

@@ -9,6 +9,7 @@ mindmap
     Structure
       ADR-001 Hexagonal modules
       ADR-011 Docker-free embedded PostgreSQL
+      ADR-012 Supabase for production data
     Correctness
       ADR-002 One guarded statement per seat change
       ADR-003 Optimistic versions for admin edits
@@ -142,6 +143,25 @@ another project.
 
 **Consequences.** Tests always run against real PostgreSQL, with no Docker needed. CI uses the
 official `postgres:16-alpine` service.
+
+## ADR-012: Supabase for the production database
+
+**Context.** Render's free PostgreSQL is deleted after a fixed period. The demo needs a
+database that survives the review period and can be inspected easily.
+
+**Decision.** Host PostgreSQL on Supabase. The API keeps using Prisma over plain PostgreSQL;
+no Supabase SDK, auth or REST features are used. It connects through the **Session pooler**
+(IPv4, supports prepared statements and migrations) with `sslmode=require` and a small
+`connection_limit`. A migration enables **row-level security on every table with no
+policies**, closing Supabase's auto-generated REST API over the `public` schema.
+
+**Consequences.** The data persists, with backups and a dashboard. A free project pauses after a
+week of inactivity and is resumed from the dashboard. The code stays portable: any PostgreSQL
+15+ with `pg_trgm` works, and CI and local development still use PostgreSQL 16.
+
+**Rejected.** Render's free database (it expires). Supabase's direct connection (IPv6-only on the
+free plan, unreachable from Render). The transaction pooler (it needs Prisma's `pgbouncer` mode,
+with no benefit at this scale).
 
 ## Trade-offs and what comes next
 

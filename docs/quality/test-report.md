@@ -4,7 +4,7 @@ Measured on 2026-12-12 by replaying each CI job: a fresh clone, Node 20, `npm ci
 PostgreSQL 16 database. All suites pass.
 
 <StatGrid :stats="[
-  { value: 196, label: 'Backend tests', hint: '30 files · all passing' },
+  { value: 197, label: 'Backend tests', hint: '30 files · all passing' },
   { value: 89, label: 'Frontend tests', hint: '20 files · all passing' },
   { value: 97.9, decimals: 1, suffix: '%', label: 'Backend lines' },
   { value: 97.1, decimals: 1, suffix: '%', label: 'Frontend lines' },
@@ -15,8 +15,8 @@ PostgreSQL 16 database. All suites pass.
 | Suite | Files | Tests | Passing | Coverage |
 |---|---|---|---|---|
 | Backend: unit (domain, use cases, guards, validators, error filter) | 23 | 122 | 122 | merged below |
-| Backend: integration (HTTP + PostgreSQL) | 7 | 74 | 74 | merged below |
-| **Backend total** | **30** | **196** | **196** | **96.99% statements · 81.86% branches · 98.06% functions · 97.94% lines** |
+| Backend: integration (HTTP + PostgreSQL) | 7 | 75 | 75 | merged below |
+| **Backend total** | **30** | **197** | **197** | **96.99% statements · 81.86% branches · 98.06% functions · 97.94% lines** |
 | Frontend: components, pages, API client | 20 | 89 | 89 | 97.10% statements · 89.47% branches · 87.12% functions · 97.10% lines |
 | End to end: Playwright (browser → Vite → Nest → PostgreSQL) | 1 | 1 journey | 1 | — |
 
@@ -55,7 +55,7 @@ frontend 95 / 87 / 85 / 95 for statements / branches / functions / lines).
   0 seats left, 10 tickets sold.**
 - **6 simultaneous requests with one `Idempotency-Key` → one booking, identical responses.**
 - **3 simultaneous cancellations → `200, 409, 409`, seats released once.**
-- Health check, security headers, and problem documents for unknown routes.
+- Health check, security headers, problem documents for unknown routes, and row-level security on every table.
 
 **Frontend**
 - Login and register validation and server errors. Sign-in returns to the page that asked for
@@ -85,7 +85,7 @@ cd frontend && npm run test:e2e      # needs a seeded database; starts both serv
 ::: details Backend: coverage summary
 ```
 Test Suites: 30 passed, 30 total
-Tests:       196 passed, 196 total
+Tests:       197 passed, 197 total
 Statements   : 96.99% ( 1128/1163 )
 Branches     : 81.86% ( 334/408 )
 Functions    : 98.06% ( 304/310 )

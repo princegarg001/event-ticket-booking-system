@@ -7,7 +7,7 @@ infrastructure pay for it.
 ```mermaid The test pyramid
 flowchart TB
   E2E["End to end · Playwright<br/>1 journey · real browser → Vite → Nest → PostgreSQL"]
-  INT["HTTP + PostgreSQL integration · Jest + Supertest<br/>74 tests · real concurrency, real SQL, real error contract"]
+  INT["HTTP + PostgreSQL integration · Jest + Supertest<br/>75 tests · real concurrency, real SQL, real error contract"]
   CON["Repository contract · one suite, two adapters<br/>in-memory and PostgreSQL must behave identically"]
   UNIT["Domain + use cases · Jest, in-memory adapters, fixed clock<br/>122 backend tests · milliseconds, no I/O"]
   FE["Frontend · Vitest + Testing Library<br/>89 tests · forms, dialogs, pages, guards, client"]

@@ -30,6 +30,8 @@ flowchart LR
 | Misconfiguration | configuration validated with zod at boot; a short `JWT_SECRET` stops the app from starting |
 | Wrong client IPs behind a proxy | `trust proxy` set to one hop, so rate limits see the real client |
 | Secrets in git | `.env` files are ignored; only `.env.example` is committed |
+| Data exposed by the hosting platform's REST API | Supabase serves the `public` schema over HTTP to anyone holding its public anon key. A migration enables **row-level security on every table with no policies**, so that path returns nothing; the app connects as the tables' owner and is unaffected (tested) |
+| Database traffic in transit | the API connects to Supabase with `sslmode=require` |
 
 ## Known trade-offs
 

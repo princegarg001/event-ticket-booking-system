@@ -57,7 +57,7 @@ features:
 ## At a glance
 
 <StatGrid :stats="[
-  { value: 196, label: 'Backend tests', hint: '122 unit · 74 integration' },
+  { value: 197, label: 'Backend tests', hint: '122 unit · 75 integration' },
   { value: 89, label: 'Frontend tests', hint: 'Vitest + Testing Library' },
   { value: 97.9, decimals: 1, suffix: '%', label: 'Backend line coverage', hint: 'gated at 95% in CI' },
   { value: 97.1, decimals: 1, suffix: '%', label: 'Frontend line coverage', hint: 'gated at 95% in CI' },

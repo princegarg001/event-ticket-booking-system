@@ -48,7 +48,7 @@ test-first, like any other bug.
 
 <!-- commits:S8 -->
 
-18 commits.
+22 commits.
 
 | Commit | When | Type | Message |
 |---|---|---|---|
@@ -70,6 +70,10 @@ test-first, like any other bug.
 | `36b82fc` | 12 Dec 15:57 | <span class="phase phase--chore">docs</span> | docs: report 196 backend tests after the config tests |
 | `5913b28` | 12 Dec 16:02 | <span class="phase phase--chore">docs</span> | docs: point commit references at the published history |
 | `2d4f40e` | 12 Dec 16:06 | <span class="phase phase--fix">fix</span> | fix(frontend): type router entries with the exported router props |
+| `079e87d` | 12 Dec 16:16 | <span class="phase phase--chore">chore</span> | chore: credit AI help with an address no GitHub account can own |
+| `e8630ed` | 12 Dec 18:09 | <span class="phase phase--chore">docs</span> | docs: use the real repository url in the clone instructions |
+| `e90a593` | 12 Dec 18:16 | <span class="phase phase--red">test</span> | test(backend): every table has row-level security enabled |
+| `6216f81` | 12 Dec 18:17 | <span class="phase phase--green">feat</span> | feat(db): enable row-level security on every table |
 
 <!-- /commits -->
 

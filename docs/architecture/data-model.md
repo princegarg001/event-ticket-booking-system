@@ -78,6 +78,7 @@ Search input is LIKE-escaped (`%`, `_`, `\`) before it reaches SQL.
 |---|---|
 | `20261211164008_init` | tables, enums, `pg_trgm`, CHECK constraints, all indexes |
 | `20261211182330_event_version` | `events.version` for optimistic concurrency |
+| `20261212170000_enable_row_level_security` | RLS on every table, so a hosted REST layer (Supabase) cannot read them |
 
 `prisma migrate deploy` runs in CI, in the integration-test global setup (only when a migration
 is pending), and on container start in production.

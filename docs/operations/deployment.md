@@ -1,57 +1,85 @@
 # Deployment
 
-Everything deploys from the repository:
+Production is assembled from three free services:
 
-- **Render** runs the database, the API and the web app from one Blueprint (`render.yaml`).
+- **Supabase** hosts PostgreSQL.
+- **Render** runs the API (Docker) and the web app (static site) from one Blueprint (`render.yaml`).
 - **GitHub Pages** hosts this documentation, through `.github/workflows/docs.yml`.
 
 ```mermaid Production topology
 flowchart LR
   U([Browser]) -->|HTTPS| W[ticketly-web<br/>Render static site<br/>SPA rewrites · security headers<br/>immutable /assets]
   U -->|HTTPS JSON<br/>CORS: web origin only| A[ticketly-api<br/>Render web service<br/>Docker · Node 20 Alpine · non-root]
-  A -->|private network| D[(ticketly-db<br/>Render PostgreSQL 16)]
+  A -->|TLS · Session pooler<br/>IPv4 · port 5432| S[Supavisor]
+  S --> D[(Supabase PostgreSQL<br/>RLS on every table)]
+  X([Supabase REST API<br/>anon key]) -. blocked by RLS .-> D
   H([Render health check]) -.->|GET /health| A
   R([Reader]) -->|HTTPS| P[GitHub Pages<br/>this documentation]
 ```
 
-## Render: one Blueprint
+## 1. Database on Supabase
+
+1. [supabase.com](https://supabase.com) → **New project**. Pick the region closest to your Render
+   region, and keep the database password safe.
+2. **Connect** (top bar) → **Session pooler** → copy the URI. It looks like:
+
+   ```
+   postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres
+   ```
+
+3. Append `?sslmode=require&connection_limit=5`. This is the `DATABASE_URL` for the API.
+   If the password has special characters, URL-encode them (for example, `@` becomes `%40`).
+
+Why these choices:
+
+| Choice | Reason |
+|---|---|
+| **Session pooler**, not the direct host | The direct host is IPv6-only on Supabase's free plan, and Render's outbound traffic is IPv4. The session pooler is IPv4 and supports everything Prisma uses: prepared statements, transactions and migrations. |
+| `connection_limit=5` | Prisma sizes its pool from the CPU count it detects, which on a shared host can exceed the pooler's per-project client limit. Five connections are plenty for this API. |
+| `sslmode=require` | Encrypts the connection between Render and Supabase. |
+
+The API applies migrations itself on start (`prisma migrate deploy`), so the Supabase database
+needs no manual setup. The migrations create the tables, CHECK constraints, `pg_trgm` and its
+indexes, and turn on **row-level security** for every table (see [Security](/operations/security)).
+
+## 2. API and web app on Render
 
 1. Render dashboard → **New → Blueprint** → choose this GitHub repository.
-2. Render asks for the two values it cannot know in advance:
+2. Render asks for the values it cannot know in advance:
 
    | Service | Variable | Value |
    |---|---|---|
+   | `ticketly-api` | `DATABASE_URL` | the Supabase Session-pooler URL from step 1 |
    | `ticketly-api` | `CORS_ORIGIN` | the web app's address, e.g. `https://ticketly-web.onrender.com` |
    | `ticketly-web` | `VITE_API_URL` | the API's address, e.g. `https://ticketly-api.onrender.com` |
 
-3. **Apply.** Render creates the database, builds the API image (migrations run on start) and
-   builds the web app.
-4. Load demo data once, from your machine, using the database's **External Database URL**:
+3. **Apply.** Render builds the API image (migrations run on start against Supabase) and builds
+   the web app.
+4. Load demo data once, from your machine, with the same URL:
 
    ```bash
    cd backend
-   DATABASE_URL="<External Database URL>" npm run seed
+   DATABASE_URL="<Supabase Session-pooler URL>" npm run seed
    ```
 
 5. If Render gave a service a different `onrender.com` address than the one you entered,
    correct the value in that service's **Environment** tab. Redeploy the web app after changing
    `VITE_API_URL`, because the URL is compiled into the bundle.
 
-```mermaid What the Blueprint creates and wires
+```mermaid What is configured where
 flowchart TB
-  BP[render.yaml] --> DB[(ticketly-db<br/>free PostgreSQL 16)]
-  BP --> API[ticketly-api<br/>Docker, free]
+  SB[(Supabase project)] -->|Session pooler URL<br/>you paste| API[ticketly-api<br/>Docker, free]
+  BP[render.yaml] --> API
   BP --> WEB[ticketly-web<br/>static, free]
-  DB -->|DATABASE_URL<br/>fromDatabase| API
   BP -->|JWT_SECRET<br/>generateValue| API
   WEB -. CORS_ORIGIN<br/>you enter .-> API
   API -. VITE_API_URL<br/>you enter .-> WEB
 ```
 
-::: warning Free-plan limits
-A free web service sleeps after a period of inactivity, so the first request after a pause takes
-up to a minute. Free Render PostgreSQL databases expire after a fixed period; upgrade the plan
-for anything long-lived.
+::: warning Free-plan behaviour
+A free Render web service sleeps after a period of inactivity, so the first request after a
+pause takes up to a minute. A free Supabase project pauses after a week without activity;
+resume it from the Supabase dashboard (your data is kept).
 :::
 
 ## API container
@@ -75,7 +103,7 @@ flowchart LR
 
 | API variable | Source |
 |---|---|
-| `DATABASE_URL` | from the Render database (private network) |
+| `DATABASE_URL` | Supabase Session pooler, entered when the Blueprint is created |
 | `JWT_SECRET` | generated by Render |
 | `JWT_EXPIRES_IN`, `BCRYPT_SALT_ROUNDS`, `NODE_ENV` | set in the Blueprint |
 | `CORS_ORIGIN` | entered when the Blueprint is created |
@@ -92,10 +120,11 @@ flowchart LR
 ```
 
 The repository's **Settings → Pages → Source** must be **GitHub Actions**. Every pull request
-also builds the docs in CI, so a broken page never reaches `main`.
+also builds the docs in CI, so a broken page never reaches `main`. After a force-push, start the
+workflow by hand (**Actions → Docs → Run workflow**), because path filters may not fire.
 
 ## Other hosts
 
 The web app also runs on Vercel (`frontend/vercel.json`: SPA rewrites, security headers,
 immutable assets). The API image runs on any container platform that provides `DATABASE_URL`,
-`JWT_SECRET` and `CORS_ORIGIN`.
+`JWT_SECRET` and `CORS_ORIGIN`, and the database can be any PostgreSQL 15+ with `pg_trgm`.

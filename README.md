@@ -24,7 +24,7 @@
   mapped to 400/401/403/404/409/422 in a single place.
 - **Defence in depth.** Database `CHECK` constraints and unique indexes back every rule, so
   even a buggy code path cannot store negative seats or a wrong total.
-- **Tested at every level:** 196 backend tests (unit + PostgreSQL integration), 89 frontend
+- **Tested at every level:** 197 backend tests (unit + PostgreSQL integration), 89 frontend
   tests, and a Playwright journey across the real stack. Coverage gates in CI.
 
 ## Documentation
@@ -162,7 +162,7 @@ Full numbers and how to regenerate them: **[docs/quality/test-report.md](docs/qu
 | Suite | Tests | Coverage (lines) |
 |---|---|---|
 | Backend — unit (domain, use cases, guards, filters) | 122 | merged with integration below |
-| Backend — integration (HTTP + PostgreSQL) | 74 | **97.9%** lines, 97% statements |
+| Backend — integration (HTTP + PostgreSQL) | 75 | **97.9%** lines, 97% statements |
 | Frontend — components, pages, client | 89 | **97.1%** lines |
 | End to end — Playwright (full stack) | 1 journey | — |
 
@@ -189,12 +189,15 @@ ports the inner layers declare. See [Hexagonal modules](docs/architecture/module
 
 ## Deployment
 
-- **Everything on Render:** `render.yaml` is a Blueprint for PostgreSQL 16, the Dockerized API
-  (generated `JWT_SECRET`, `/health` check, migrations applied on start) and the web app as a
-  static site (SPA rewrites, security headers, immutable assets). In Render: **New → Blueprint →**
-  this repository. When asked, set `CORS_ORIGIN` (API) to the web app's URL and `VITE_API_URL`
-  (web) to the API's URL. Then load demo data once from your machine:
-  `DATABASE_URL=<External Database URL> npm run seed` in `backend/`.
+- **Database on Supabase:** create a project, copy **Connect → Session pooler**, and append
+  `?sslmode=require&connection_limit=5`. The API applies the migrations on start, including
+  row-level security on every table.
+- **API and web app on Render:** `render.yaml` is a Blueprint for the Dockerized API (generated
+  `JWT_SECRET`, `/health` check) and the web app as a static site (SPA rewrites, security
+  headers, immutable assets). In Render: **New → Blueprint →** this repository. When asked, set
+  `DATABASE_URL` (the Supabase URL), `CORS_ORIGIN` (the web app's URL) and `VITE_API_URL` (the
+  API's URL). Then load demo data once from your machine:
+  `DATABASE_URL="<Supabase URL>" npm run seed` in `backend/`.
 - **Docs:** the VitePress site deploys to GitHub Pages on every push to `main`
   (`.github/workflows/docs.yml`).
 - **Alternative frontend host:** `frontend/vercel.json` gives the same setup on Vercel.
