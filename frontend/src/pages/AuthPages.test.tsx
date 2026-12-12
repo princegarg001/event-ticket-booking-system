@@ -1,13 +1,15 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { type ReactNode } from 'react';
-import { MemoryRouter, Route, Routes, type InitialEntry } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, type MemoryRouterProps } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AuthContext, type AuthState } from '@/features/auth/auth-context';
 import { api } from '@/lib/api/endpoints';
 import { LoginPage } from './LoginPage';
 import { NotFoundPage } from './NotFoundPage';
 import { RegisterPage } from './RegisterPage';
+
+type InitialEntry = NonNullable<MemoryRouterProps['initialEntries']>[number];
 
 function renderAt(
   entry: InitialEntry,
