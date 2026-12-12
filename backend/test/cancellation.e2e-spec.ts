@@ -33,7 +33,7 @@ describe('Cancelling bookings (HTTP + PostgreSQL)', () => {
         .expect(201)
     ).body.id;
   });
-  afterAll(() => t.app.close());
+  afterAll(() => t?.app.close()); // t is unset when setup failed
 
   const cancel = (session: Session, id = bookingId) =>
     t.http().post(`/bookings/${id}/cancel`).set('Authorization', session.authorization);
@@ -91,7 +91,7 @@ describe('My bookings (HTTP + PostgreSQL)', () => {
     t = await createTestApp();
     await resetDatabase(t.prisma);
   });
-  afterAll(() => t.app.close());
+  afterAll(() => t?.app.close()); // t is unset when setup failed
 
   it("lists only the caller's bookings, newest first, filterable by status", async () => {
     const admin = await signUp(t, 'ADMIN');

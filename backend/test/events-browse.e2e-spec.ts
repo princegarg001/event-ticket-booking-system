@@ -8,7 +8,7 @@ describe('Browsing events (HTTP + PostgreSQL)', () => {
   beforeAll(async () => {
     t = await createTestApp();
   });
-  afterAll(() => t.app.close());
+  afterAll(() => t?.app.close()); // t is unset when setup failed
 
   /** Creates events through the API, then back-dates any `pastDays` entries directly in SQL. */
   async function seed(specs: Array<Record<string, unknown> & { pastDays?: number }>) {
@@ -115,7 +115,7 @@ describe('Searching events over HTTP', () => {
         .expect(201);
     }
   });
-  afterAll(() => t.app.close());
+  afterAll(() => t?.app.close()); // t is unset when setup failed
 
   const search = async (query: string) =>
     (

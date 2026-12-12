@@ -7,7 +7,7 @@ let t: TestApp;
 beforeAll(async () => {
   t = await createTestApp();
 });
-afterAll(() => t.app.close());
+afterAll(() => t?.app.close()); // t is unset when setup failed
 
 describeEventSearchContract('PostgreSQL', async () => {
   await resetDatabase(t.prisma);

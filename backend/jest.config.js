@@ -35,6 +35,7 @@ module.exports = {
       roots: ['<rootDir>/test'],
       testRegex: '\\.e2e-spec\\.ts$',
       setupFiles: ['<rootDir>/test/support/setup-env.ts'],
+      setupFilesAfterEnv: ['<rootDir>/test/support/integration-timeouts.ts'],
       globalSetup: '<rootDir>/test/support/global-setup.ts',
     },
   ],

@@ -14,7 +14,7 @@ describe('Events admin (HTTP + PostgreSQL)', () => {
     await resetDatabase(t.prisma);
     [admin, user] = await Promise.all([signUp(t, 'ADMIN'), signUp(t, 'USER')]);
   });
-  afterAll(() => t.app.close());
+  afterAll(() => t?.app.close()); // t is unset when setup failed
 
   describe('POST /events', () => {
     it('requires authentication', async () => {

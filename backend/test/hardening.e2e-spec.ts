@@ -6,7 +6,7 @@ describe('Operational endpoints and hardening', () => {
   beforeAll(async () => {
     t = await createTestApp();
   });
-  afterAll(() => t.app.close());
+  afterAll(() => t?.app.close()); // t is unset when setup failed
 
   it('reports health with a database round trip', async () => {
     await t.http().get('/health').expect(200, { status: 'ok', database: 'up' });

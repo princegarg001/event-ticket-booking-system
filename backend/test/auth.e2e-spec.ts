@@ -8,7 +8,7 @@ describe('Auth (HTTP + PostgreSQL)', () => {
     t = await createTestApp();
   });
   beforeEach(() => resetDatabase(t.prisma));
-  afterAll(() => t.app.close());
+  afterAll(() => t?.app.close()); // t is unset when setup failed
 
   describe('POST /auth/register', () => {
     it('creates a USER account and never returns the password hash', async () => {

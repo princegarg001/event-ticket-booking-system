@@ -14,7 +14,7 @@ describe('Booking tickets (HTTP + PostgreSQL)', () => {
     await resetDatabase(t.prisma);
     [admin, user] = await Promise.all([signUp(t, 'ADMIN'), signUp(t, 'USER')]);
   });
-  afterAll(() => t.app.close());
+  afterAll(() => t?.app.close()); // t is unset when setup failed
 
   const createEvent = async (override: Record<string, unknown> = {}) =>
     (
@@ -154,7 +154,7 @@ describe('Idempotent booking over HTTP', () => {
         .expect(201)
     ).body.id;
   });
-  afterAll(() => t.app.close());
+  afterAll(() => t?.app.close()); // t is unset when setup failed
 
   const book = (key: string, tickets = 2) =>
     t
