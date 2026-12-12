@@ -35,11 +35,11 @@
 
 | Commit | When | Type | Message |
 |---|---|---|---|
-| `2c8d83d` | 12 Dec 01:20 | <span class="phase phase--red">test</span> | test(cancel): owner-only, before start, once, and seats come back |
-| `0c515f4` | 12 Dec 01:27 | <span class="phase phase--green">feat</span> | feat(booking): cancel a booking and return its seats |
-| `714569b` | 12 Dec 01:34 | <span class="phase phase--green">feat</span> | feat(booking): get /bookings/me returns the caller's bookings |
-| `294a0f8` | 12 Dec 01:48 | <span class="phase phase--green">feat</span> | feat(backend): security headers, cors, rate limits, health and openapi |
-| `6991a4e` | 12 Dec 01:54 | <span class="phase phase--chore">chore</span> | chore(backend): idempotent seed data and a production dockerfile |
+| `c726ac7` | 12 Dec 01:20 | <span class="phase phase--red">test</span> | test(cancel): owner-only, before start, once, and seats come back |
+| `64aed5f` | 12 Dec 01:27 | <span class="phase phase--green">feat</span> | feat(booking): cancel a booking and return its seats |
+| `6c6a017` | 12 Dec 01:34 | <span class="phase phase--green">feat</span> | feat(booking): get /bookings/me returns the caller's bookings |
+| `4a56904` | 12 Dec 01:48 | <span class="phase phase--green">feat</span> | feat(backend): security headers, cors, rate limits, health and openapi |
+| `3612990` | 12 Dec 01:54 | <span class="phase phase--chore">chore</span> | chore(backend): idempotent seed data and a production dockerfile |
 
 <!-- /commits -->
 

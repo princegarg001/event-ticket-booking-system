@@ -41,8 +41,8 @@ flowchart LR
 
 | Commit | When | Type | Message |
 |---|---|---|---|
-| `673ff17` | 12 Dec 00:23 | <span class="phase phase--red">test</span> | test(events): search by name, venue, category, date and price ranges |
-| `f39f3ee` | 12 Dec 00:35 | <span class="phase phase--green">feat</span> | feat(events): search by name, venue, category, date and price ranges |
+| `23923c3` | 12 Dec 00:23 | <span class="phase phase--red">test</span> | test(events): search by name, venue, category, date and price ranges |
+| `3b0c147` | 12 Dec 00:35 | <span class="phase phase--green">feat</span> | feat(events): search by name, venue, category, date and price ranges |
 
 <!-- /commits -->
 

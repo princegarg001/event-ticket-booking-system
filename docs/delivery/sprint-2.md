@@ -39,17 +39,17 @@
 
 | Commit | When | Type | Message |
 |---|---|---|---|
-| `cefea94` | 11 Dec 23:45 | <span class="phase phase--red">test</span> | test(events): event invariants and code, money value objects |
-| `ea00333` | 11 Dec 23:48 | <span class="phase phase--green">feat</span> | feat(events): add event aggregate with code and money value objects |
-| `c5a0877` | 11 Dec 23:49 | <span class="phase phase--red">test</span> | test(events): create rejects a duplicate code with a clear error |
-| `9101ec2` | 11 Dec 23:51 | <span class="phase phase--green">feat</span> | feat(events): create event use case and event repository port |
-| `5fac2a1` | 11 Dec 23:52 | <span class="phase phase--red">test</span> | test(events): post /events is admin-only |
-| `d6c4ec6` | 11 Dec 23:55 | <span class="phase phase--green">feat</span> | feat(events): events controller with the admin guard and prisma adapter |
-| `9fb49a3` | 11 Dec 23:57 | <span class="phase phase--red">test</span> | test(events): update keeps codes unique and never undercuts sold seats |
-| `fb15f77` | 12 Dec 00:05 | <span class="phase phase--green">feat</span> | feat(events): update event and patch /events/:id |
-| `206fb66` | 12 Dec 00:12 | <span class="phase phase--green">feat</span> | feat(events): delete removes an event without active bookings |
-| `e7980b6` | 12 Dec 00:15 | <span class="phase phase--red">test</span> | test(events): get /events returns upcoming only |
-| `e6962b2` | 12 Dec 00:20 | <span class="phase phase--green">feat</span> | feat(events): list upcoming events with bounded pagination |
+| `7a630e7` | 11 Dec 23:45 | <span class="phase phase--red">test</span> | test(events): event invariants and code, money value objects |
+| `5453be3` | 11 Dec 23:48 | <span class="phase phase--green">feat</span> | feat(events): add event aggregate with code and money value objects |
+| `e54bec7` | 11 Dec 23:49 | <span class="phase phase--red">test</span> | test(events): create rejects a duplicate code with a clear error |
+| `2188669` | 11 Dec 23:51 | <span class="phase phase--green">feat</span> | feat(events): create event use case and event repository port |
+| `69bda56` | 11 Dec 23:52 | <span class="phase phase--red">test</span> | test(events): post /events is admin-only |
+| `29fe4ab` | 11 Dec 23:55 | <span class="phase phase--green">feat</span> | feat(events): events controller with the admin guard and prisma adapter |
+| `77d332b` | 11 Dec 23:57 | <span class="phase phase--red">test</span> | test(events): update keeps codes unique and never undercuts sold seats |
+| `46f835d` | 12 Dec 00:05 | <span class="phase phase--green">feat</span> | feat(events): update event and patch /events/:id |
+| `6fc06b7` | 12 Dec 00:12 | <span class="phase phase--green">feat</span> | feat(events): delete removes an event without active bookings |
+| `e0b924d` | 12 Dec 00:15 | <span class="phase phase--red">test</span> | test(events): get /events returns upcoming only |
+| `eba25df` | 12 Dec 00:20 | <span class="phase phase--green">feat</span> | feat(events): list upcoming events with bounded pagination |
 
 <!-- /commits -->
 

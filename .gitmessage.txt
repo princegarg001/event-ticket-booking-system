@@ -17,6 +17,10 @@
 #   links. The commit author must be YOU (git config user.name/email).
 #
 #
-# Co-authored-by: Claude <AI@users.noreply.github.com>
-# Co-authored-by: Antigravity <AI@users.noreply.github.com>
-# Co-authored-by: GitHub Copilot <AI@users.noreply.github.com>
+#   Use an address no GitHub account can own (the reserved .invalid
+#   domain). GitHub credits any <login>@users.noreply.github.com address
+#   to that user, so AI@users.noreply.github.com credits the account "ai".
+#
+# Co-authored-by: Claude <claude@anthropic.invalid>
+# Co-authored-by: Antigravity <antigravity@google.invalid>
+# Co-authored-by: GitHub Copilot <copilot@github.invalid>

@@ -36,20 +36,20 @@
 
 | Commit | When | Type | Message |
 |---|---|---|---|
-| `95f8986` | 12 Dec 02:02 | <span class="phase phase--chore">chore</span> | chore(frontend): scaffold vite react ts app with tailwind |
-| `54e9006` | 12 Dec 02:07 | <span class="phase phase--green">feat</span> | feat(frontend): api client with jwt interceptor and auth context |
-| `bfd1ea7` | 12 Dec 02:08 | <span class="phase phase--red">test</span> | test(frontend): login form validates and submits |
-| `123d07a` | 12 Dec 02:11 | <span class="phase phase--green">feat</span> | feat(frontend): login form with validation and server errors |
-| `fc56db8` | 12 Dec 02:16 | <span class="phase phase--green">feat</span> | feat(frontend): register and login pages with routing and guards |
-| `6c61a1f` | 12 Dec 02:21 | <span class="phase phase--green">feat</span> | feat(frontend): events dashboard with search and filter controls |
-| `6cf5f0a` | 12 Dec 02:22 | <span class="phase phase--red">test</span> | test(frontend): book button disabled when sold out or started |
-| `1bccd13` | 12 Dec 02:24 | <span class="phase phase--green">feat</span> | feat(frontend): book button reflects sold-out and started events |
-| `9c9b32c` | 12 Dec 02:39 | <span class="phase phase--green">feat</span> | feat(frontend): booking dialog with ticket selection |
-| `abb19dc` | 12 Dec 02:42 | <span class="phase phase--green">feat</span> | feat(frontend): my bookings page with a conditional cancel |
-| `59f0d78` | 12 Dec 02:48 | <span class="phase phase--green">feat</span> | feat(frontend): admin ui to add, update, delete events and add seats |
-| `20c3950` | 12 Dec 02:56 | <span class="phase phase--red">test</span> | test(e2e): register, login, book and cancel journey |
-| `8b65178` | 12 Dec 03:06 | <span class="phase phase--fix">fix</span> | fix(frontend): responsive nav, collapsible mobile filters, red delete |
-| `f522dbc` | 12 Dec 03:06 | <span class="phase phase--fix">fix</span> | fix(backend): seed demo events in venue local time |
+| `21b1850` | 12 Dec 02:02 | <span class="phase phase--chore">chore</span> | chore(frontend): scaffold vite react ts app with tailwind |
+| `33a797d` | 12 Dec 02:07 | <span class="phase phase--green">feat</span> | feat(frontend): api client with jwt interceptor and auth context |
+| `d25bac5` | 12 Dec 02:08 | <span class="phase phase--red">test</span> | test(frontend): login form validates and submits |
+| `950a0af` | 12 Dec 02:11 | <span class="phase phase--green">feat</span> | feat(frontend): login form with validation and server errors |
+| `86faadf` | 12 Dec 02:16 | <span class="phase phase--green">feat</span> | feat(frontend): register and login pages with routing and guards |
+| `1c91563` | 12 Dec 02:21 | <span class="phase phase--green">feat</span> | feat(frontend): events dashboard with search and filter controls |
+| `9e38f63` | 12 Dec 02:22 | <span class="phase phase--red">test</span> | test(frontend): book button disabled when sold out or started |
+| `0d1e7a1` | 12 Dec 02:24 | <span class="phase phase--green">feat</span> | feat(frontend): book button reflects sold-out and started events |
+| `07bd1be` | 12 Dec 02:39 | <span class="phase phase--green">feat</span> | feat(frontend): booking dialog with ticket selection |
+| `2a62dd2` | 12 Dec 02:42 | <span class="phase phase--green">feat</span> | feat(frontend): my bookings page with a conditional cancel |
+| `cdc6088` | 12 Dec 02:48 | <span class="phase phase--green">feat</span> | feat(frontend): admin ui to add, update, delete events and add seats |
+| `d06aa0f` | 12 Dec 02:56 | <span class="phase phase--red">test</span> | test(e2e): register, login, book and cancel journey |
+| `8ad598c` | 12 Dec 03:06 | <span class="phase phase--fix">fix</span> | fix(frontend): responsive nav, collapsible mobile filters, red delete |
+| `6eecb1d` | 12 Dec 03:06 | <span class="phase phase--fix">fix</span> | fix(backend): seed demo events in venue local time |
 
 <!-- /commits -->
 

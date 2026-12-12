@@ -35,23 +35,23 @@
 
 | Commit | When | Type | Message |
 |---|---|---|---|
-| `235e7c2` | 11 Dec 22:22 | <span class="phase phase--red">test</span> | test(auth): registration hashes the password and creates a user |
-| `c9ea6c7` | 11 Dec 22:26 | <span class="phase phase--green">feat</span> | feat(auth): implement registration with bcrypt |
-| `9b03262` | 11 Dec 22:29 | <span class="phase phase--refactor">refactor</span> | refactor(auth): extract the password hasher behind an interface |
-| `c23fb66` | 11 Dec 22:31 | <span class="phase phase--red">test</span> | test(auth): duplicate email is rejected |
-| `d4872c0` | 11 Dec 22:35 | <span class="phase phase--green">feat</span> | feat(auth): enforce unique email |
-| `d5a3e94` | 11 Dec 22:38 | <span class="phase phase--refactor">perf</span> | perf: invoke lint tooling directly from git hooks |
-| `b1e99a3` | 11 Dec 22:38 | <span class="phase phase--red">test</span> | test(auth): login returns a JWT for valid credentials |
-| `8ab353e` | 11 Dec 22:42 | <span class="phase phase--green">feat</span> | feat(auth): implement login and JWT issuance |
-| `930c2f3` | 11 Dec 22:45 | <span class="phase phase--red">test</span> | test(auth): wrong password and unknown user are rejected |
-| `b40ced5` | 11 Dec 22:47 | <span class="phase phase--red">test</span> | test(auth): jwt auth guard protects a sample route |
-| `8a08da6` | 11 Dec 22:51 | <span class="phase phase--green">feat</span> | feat(auth): add jwt auth guard and a current-user decorator |
-| `9b136a4` | 11 Dec 22:54 | <span class="phase phase--green">feat</span> | feat(auth): add role-based roles guard and @Roles decorator |
-| `c46d5a0` | 11 Dec 22:59 | <span class="phase phase--green">feat</span> | feat(shared): map errors to rfc 9457 problem details |
-| `00a449e` | 11 Dec 23:06 | <span class="phase phase--red">test</span> | test(auth): register, login and me endpoints over http and postgres |
-| `6b4a739` | 11 Dec 23:41 | <span class="phase phase--chore">chore</span> | chore(backend): add docker-free embedded postgres and faster test setup |
-| `b50a763` | 11 Dec 23:42 | <span class="phase phase--green">feat</span> | feat(auth): expose register, login and me endpoints |
-| `14a1482` | 11 Dec 23:44 | <span class="phase phase--refactor">refactor</span> | refactor(auth): derive the timing decoy from the configured hasher |
+| `1d61895` | 11 Dec 22:22 | <span class="phase phase--red">test</span> | test(auth): registration hashes the password and creates a user |
+| `6561aae` | 11 Dec 22:26 | <span class="phase phase--green">feat</span> | feat(auth): implement registration with bcrypt |
+| `05e34bb` | 11 Dec 22:29 | <span class="phase phase--refactor">refactor</span> | refactor(auth): extract the password hasher behind an interface |
+| `132bafe` | 11 Dec 22:31 | <span class="phase phase--red">test</span> | test(auth): duplicate email is rejected |
+| `10e63cc` | 11 Dec 22:35 | <span class="phase phase--green">feat</span> | feat(auth): enforce unique email |
+| `e692a45` | 11 Dec 22:38 | <span class="phase phase--refactor">perf</span> | perf: invoke lint tooling directly from git hooks |
+| `ebe7ade` | 11 Dec 22:38 | <span class="phase phase--red">test</span> | test(auth): login returns a JWT for valid credentials |
+| `2152d27` | 11 Dec 22:42 | <span class="phase phase--green">feat</span> | feat(auth): implement login and JWT issuance |
+| `9e205f6` | 11 Dec 22:45 | <span class="phase phase--red">test</span> | test(auth): wrong password and unknown user are rejected |
+| `ed6e9c5` | 11 Dec 22:47 | <span class="phase phase--red">test</span> | test(auth): jwt auth guard protects a sample route |
+| `b87597f` | 11 Dec 22:51 | <span class="phase phase--green">feat</span> | feat(auth): add jwt auth guard and a current-user decorator |
+| `7ba93f6` | 11 Dec 22:54 | <span class="phase phase--green">feat</span> | feat(auth): add role-based roles guard and @Roles decorator |
+| `3e1dc87` | 11 Dec 22:59 | <span class="phase phase--green">feat</span> | feat(shared): map errors to rfc 9457 problem details |
+| `a41fbd6` | 11 Dec 23:06 | <span class="phase phase--red">test</span> | test(auth): register, login and me endpoints over http and postgres |
+| `49f3695` | 11 Dec 23:41 | <span class="phase phase--chore">chore</span> | chore(backend): add docker-free embedded postgres and faster test setup |
+| `852bc70` | 11 Dec 23:42 | <span class="phase phase--green">feat</span> | feat(auth): expose register, login and me endpoints |
+| `37dde1d` | 11 Dec 23:44 | <span class="phase phase--refactor">refactor</span> | refactor(auth): derive the timing decoy from the configured hasher |
 
 <!-- /commits -->
 

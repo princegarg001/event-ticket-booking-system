@@ -11,7 +11,10 @@ one `test+feat:` commit.
 
 **AI attribution policy (important)**
 - If a tool helped a commit, add an honest trailer after two blank lines, e.g.
-  `Co-authored-by: Claude <AI@users.noreply.github.com>`. Commits you wrote alone carry no trailer.
+  `Co-authored-by: Claude <claude@anthropic.invalid>`. Commits you wrote alone carry no trailer.
+- Use an address no GitHub account can own (the reserved `.invalid` domain). GitHub credits any
+  `<login>@users.noreply.github.com` address to that user, so `AI@users.noreply.github.com` would
+  list the stranger whose login is `ai` as a contributor.
 - NEVER add "Generated with Claude Code", any emoji/logo, or session links to a commit or PR.
 - The commit author must be you (`git config user.name` / `user.email`), never a tool account.
 

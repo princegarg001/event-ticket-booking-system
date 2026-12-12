@@ -27,14 +27,14 @@ hooks, with the tip always green. A slice of the real history:
 
 ```mermaid Sprint 2 on main, as committed
 gitGraph
-  commit id: "cefea94 test"
-  commit id: "ea00333 feat"
-  commit id: "c5a0877 test"
-  commit id: "9101ec2 feat"
-  commit id: "5fac2a1 test"
-  commit id: "d6c4ec6 feat"
-  commit id: "9fb49a3 test"
-  commit id: "fb15f77 feat"
+  commit id: "7a630e7 test"
+  commit id: "5453be3 feat"
+  commit id: "e54bec7 test"
+  commit id: "2188669 feat"
+  commit id: "69bda56 test"
+  commit id: "29fe4ab feat"
+  commit id: "77d332b test"
+  commit id: "46f835d feat"
 ```
 
 With a team and a remote, the same rhythm moves onto short-lived branches merged through pull
@@ -48,8 +48,12 @@ commitlint:
 
 <why, wrapped at 72>
 
-Co-authored-by: Claude <AI@users.noreply.github.com>
+Co-authored-by: Claude <claude@anthropic.invalid>
 ```
+
+The co-author address uses the reserved `.invalid` domain on purpose. GitHub credits any
+`<login>@users.noreply.github.com` address to that account, so a placeholder like
+`AI@users.noreply.github.com` would list an unrelated person as a contributor.
 
 | Type | Used for |
 |---|---|

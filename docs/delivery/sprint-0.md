@@ -40,14 +40,14 @@ flowchart LR
 
 | Commit | When | Type | Message |
 |---|---|---|---|
-| `2d6c0c8` | 11 Dec 21:33 | <span class="phase phase--chore">chore</span> | chore: initialize repository with README, LICENSE and .gitignore |
-| `bb88fa5` | 11 Dec 21:47 | <span class="phase phase--chore">chore</span> | chore(backend): scaffold NestJS app with strict TypeScript |
-| `ce0b032` | 11 Dec 21:51 | <span class="phase phase--chore">chore</span> | chore(backend): add ESLint, Prettier and editorconfig |
-| `38381be` | 11 Dec 21:53 | <span class="phase phase--chore">chore</span> | chore: add Husky, lint-staged and commitlint for Conventional Commits |
-| `96f3723` | 11 Dec 21:56 | <span class="phase phase--chore">chore</span> | chore(backend): add docker-compose Postgres and .env.example |
-| `adfb55e` | 11 Dec 22:15 | <span class="phase phase--chore">chore</span> | chore(backend): add Prisma with initial schema and first migration |
-| `b09c9e9` | 11 Dec 22:16 | <span class="phase phase--chore">ci</span> | ci: run typecheck, lint and tests on every push and PR |
-| `c1a121a` | 11 Dec 22:21 | <span class="phase phase--chore">chore</span> | chore(backend): relax unsafe-call lint rules in test files |
+| `5454b04` | 11 Dec 21:33 | <span class="phase phase--chore">chore</span> | chore: initialize repository with README, LICENSE and .gitignore |
+| `ed4e29f` | 11 Dec 21:47 | <span class="phase phase--chore">chore</span> | chore(backend): scaffold NestJS app with strict TypeScript |
+| `1869269` | 11 Dec 21:51 | <span class="phase phase--chore">chore</span> | chore(backend): add ESLint, Prettier and editorconfig |
+| `944b728` | 11 Dec 21:53 | <span class="phase phase--chore">chore</span> | chore: add Husky, lint-staged and commitlint for Conventional Commits |
+| `4e5cc1c` | 11 Dec 21:56 | <span class="phase phase--chore">chore</span> | chore(backend): add docker-compose Postgres and .env.example |
+| `3b5b637` | 11 Dec 22:15 | <span class="phase phase--chore">chore</span> | chore(backend): add Prisma with initial schema and first migration |
+| `8333d56` | 11 Dec 22:16 | <span class="phase phase--chore">ci</span> | ci: run typecheck, lint and tests on every push and PR |
+| `eb0a751` | 11 Dec 22:21 | <span class="phase phase--chore">chore</span> | chore(backend): relax unsafe-call lint rules in test files |
 
 <!-- /commits -->
 

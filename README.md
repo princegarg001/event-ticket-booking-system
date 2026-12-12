@@ -213,8 +213,9 @@ Details: [docs/operations/deployment.md](docs/operations/deployment.md).
   template and conventions) and asked it to build the system to that plan, at a high level of
   system-design quality. It implemented the backend, frontend, tests, CI and docs, committing in
   small test-first steps; I reviewed the direction and the results.
-- Every commit that AI helped with carries a `Co-authored-by: Claude <AI@users.noreply.github.com>`
-  trailer, as the commit template requires.
+- Every commit that AI helped with carries a `Co-authored-by: Claude <claude@anthropic.invalid>`
+  trailer, as the commit template requires. The address is deliberately one no GitHub account can
+  own, so the disclosure never credits an unrelated person.
 - The concurrency design (single guarded statements for booking and cancellation, optimistic
   versioning for admin edits, idempotency keys) and the error contract were chosen during this
   work and are recorded as [ADRs](docs/decisions/index.md).

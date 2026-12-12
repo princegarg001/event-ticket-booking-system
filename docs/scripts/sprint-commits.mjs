@@ -12,15 +12,15 @@ const delivery = path.resolve(here, '../delivery');
 
 /** First commit of each sprint; a sprint runs until the next one starts. */
 const SPRINT_STARTS = [
-  '2d6c0c8', // S0 foundations
-  '235e7c2', // S1 authentication
-  'cefea94', // S2 events and admin CRUD
-  '673ff17', // S3 search
-  '5acdb74', // S4 booking
-  '2c8d83d', // S5 cancellation and hardening
-  '95f8986', // S6 frontend
-  '23959f2', // S7 quality and ship
-  'ac8fa2c', // S8 verification and docs
+  '5454b04', // S0 foundations
+  '1d61895', // S1 authentication
+  '7a630e7', // S2 events and admin CRUD
+  '23923c3', // S3 search
+  '3e09201', // S4 booking
+  'c726ac7', // S5 cancellation and hardening
+  '21b1850', // S6 frontend
+  '36b562d', // S7 quality and ship
+  '2a79910', // S8 verification and docs
 ];
 
 const log = execFileSync(
