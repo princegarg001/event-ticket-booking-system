@@ -1,4 +1,5 @@
 import { IsNotEmpty, IsString, MaxLength } from 'class-validator';
+import { MaxUtf8Bytes } from '../../../shared/interface/max-utf8-bytes';
 import { Trim } from '../../../shared/interface/transforms';
 
 export class LoginDto {
@@ -10,6 +11,6 @@ export class LoginDto {
 
   @IsString()
   @IsNotEmpty()
-  @MaxLength(72)
+  @MaxUtf8Bytes(72)
   password!: string;
 }
