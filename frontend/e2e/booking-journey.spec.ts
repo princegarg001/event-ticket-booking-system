@@ -39,6 +39,9 @@ test.beforeAll(async () => {
 });
 
 test.afterAll(async () => {
+  // Leave no trace: the journey cancels its booking, so the event can be deleted. This keeps
+  // a shared or live demo database clean when the journey is run against it.
+  if (eventId) await api.delete(`/events/${eventId}`);
   await api.dispose();
 });
 

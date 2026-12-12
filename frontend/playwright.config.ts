@@ -15,6 +15,9 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   timeout: 60_000,
+  // A deployed site (E2E_WEB_URL) answers over the internet, often from a sleeping free
+  // instance; locally 5 s is plenty.
+  expect: { timeout: process.env.E2E_WEB_URL ? 20_000 : 5_000 },
   use: {
     baseURL: WEB_URL,
     trace: 'retain-on-failure',
