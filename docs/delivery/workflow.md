@@ -27,14 +27,14 @@ hooks, with the tip always green. A slice of the real history:
 
 ```mermaid Sprint 2 on main, as committed
 gitGraph
-  commit id: "417a28d test"
-  commit id: "d24e6af feat"
-  commit id: "b775eff test"
-  commit id: "18c4170 feat"
-  commit id: "f32306d test"
-  commit id: "52bbd88 feat"
-  commit id: "ebc318d test"
-  commit id: "c570b66 feat"
+  commit id: "cefea94 test"
+  commit id: "ea00333 feat"
+  commit id: "c5a0877 test"
+  commit id: "9101ec2 feat"
+  commit id: "5fac2a1 test"
+  commit id: "d6c4ec6 feat"
+  commit id: "9fb49a3 test"
+  commit id: "fb15f77 feat"
 ```
 
 With a team and a remote, the same rhythm moves onto short-lived branches merged through pull

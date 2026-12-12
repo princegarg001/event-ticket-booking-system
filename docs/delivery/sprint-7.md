@@ -31,15 +31,15 @@
 
 | Commit | When | Type | Message |
 |---|---|---|---|
-| `d2dc412` | 12 Dec 03:29 | <span class="phase phase--red">test</span> | test(frontend): cover pages, route guards and the session lifecycle |
-| `5bb3a65` | 12 Dec 03:32 | <span class="phase phase--red">test</span> | test: add coverage thresholds for backend and frontend |
-| `612893d` | 12 Dec 03:46 | <span class="phase phase--fix">fix</span> | fix(frontend): give async queries headroom under coverage load |
-| `12c28fb` | 12 Dec 03:47 | <span class="phase phase--chore">ci</span> | ci: add frontend and full-stack e2e jobs, upload coverage artifacts |
-| `f9c7c8b` | 12 Dec 03:47 | <span class="phase phase--fix">fix</span> | fix(ci): keep dev dependencies installed in the e2e job |
-| `9374e84` | 12 Dec 03:48 | <span class="phase phase--chore">chore</span> | chore: add render blueprint for the api and vercel config for the spa |
-| `89e78af` | 12 Dec 03:52 | <span class="phase phase--chore">docs</span> | docs: generate the test report from measured suite results |
-| `66c2587` | 12 Dec 03:53 | <span class="phase phase--chore">docs</span> | docs: add architecture notes and design trade-offs |
-| `96fe948` | 12 Dec 03:53 | <span class="phase phase--chore">docs</span> | docs: write readme with setup, run, screenshots and my ai usage |
+| `23959f2` | 12 Dec 03:29 | <span class="phase phase--red">test</span> | test(frontend): cover pages, route guards and the session lifecycle |
+| `9a1b56e` | 12 Dec 03:32 | <span class="phase phase--red">test</span> | test: add coverage thresholds for backend and frontend |
+| `c50ec78` | 12 Dec 03:46 | <span class="phase phase--fix">fix</span> | fix(frontend): give async queries headroom under coverage load |
+| `fe29c26` | 12 Dec 03:47 | <span class="phase phase--chore">ci</span> | ci: add frontend and full-stack e2e jobs, upload coverage artifacts |
+| `9e07704` | 12 Dec 03:47 | <span class="phase phase--fix">fix</span> | fix(ci): keep dev dependencies installed in the e2e job |
+| `9d5e7b8` | 12 Dec 03:48 | <span class="phase phase--chore">chore</span> | chore: add render blueprint for the api and vercel config for the spa |
+| `e7505df` | 12 Dec 03:52 | <span class="phase phase--chore">docs</span> | docs: generate the test report from measured suite results |
+| `dff2d27` | 12 Dec 03:53 | <span class="phase phase--chore">docs</span> | docs: add architecture notes and design trade-offs |
+| `bab728a` | 12 Dec 03:53 | <span class="phase phase--chore">docs</span> | docs: write readme with setup, run, screenshots and my ai usage |
 
 <!-- /commits -->
 

@@ -48,24 +48,26 @@ test-first, like any other bug.
 
 <!-- commits:S8 -->
 
-14 commits.
+16 commits.
 
 | Commit | When | Type | Message |
 |---|---|---|---|
-| `52718c1` | 12 Dec 14:41 | <span class="phase phase--chore">chore</span> | chore: check out text files with lf on every platform |
-| `c5a22f1` | 12 Dec 14:42 | <span class="phase phase--fix">fix</span> | fix(deploy): run the locked prisma cli in the production image |
-| `162cb89` | 12 Dec 15:03 | <span class="phase phase--fix">fix</span> | fix(backend): give integration setup a realistic cold-start budget |
-| `bd85127` | 12 Dec 15:04 | <span class="phase phase--red">test</span> | test(frontend): cover auth pages, retry policy, filters and paging |
-| `1a58468` | 12 Dec 15:04 | <span class="phase phase--red">test</span> | test(frontend): raise coverage gates to just below the new levels |
-| `8adda48` | 12 Dec 15:04 | <span class="phase phase--chore">docs</span> | docs: use a real error code as the contract example |
-| `dd10f4c` | 12 Dec 15:17 | <span class="phase phase--red">test</span> | test(auth): reject passwords longer than bcrypt's 72-byte limit |
-| `b99a9bf` | 12 Dec 15:19 | <span class="phase phase--fix">fix</span> | fix(auth): measure the password limit in bytes, not characters |
-| `037a148` | 12 Dec 15:44 | <span class="phase phase--red">test</span> | test(config): parse cors origins into a normalised list |
-| `ef2a132` | 12 Dec 15:46 | <span class="phase phase--green">feat</span> | feat(config): accept bare hosts and lists in CORS_ORIGIN |
-| `47d6703` | 12 Dec 15:51 | <span class="phase phase--chore">docs</span> | docs: add a vitepress site with animated, theme-aware mermaid diagrams |
-| `f13fba1` | 12 Dec 15:51 | <span class="phase phase--chore">docs</span> | docs: architecture views and sequence diagrams for every critical flow |
-| `34d74eb` | 12 Dec 15:51 | <span class="phase phase--chore">ci</span> | ci: build the docs on every push and publish them to github pages |
-| `365c799` | 12 Dec 15:51 | <span class="phase phase--chore">chore</span> | chore(deploy): run the web app on render beside the api |
+| `ac8fa2c` | 12 Dec 14:41 | <span class="phase phase--chore">chore</span> | chore: check out text files with lf on every platform |
+| `2e3a589` | 12 Dec 14:42 | <span class="phase phase--fix">fix</span> | fix(deploy): run the locked prisma cli in the production image |
+| `da46d08` | 12 Dec 15:03 | <span class="phase phase--fix">fix</span> | fix(backend): give integration setup a realistic cold-start budget |
+| `5ed16ba` | 12 Dec 15:04 | <span class="phase phase--red">test</span> | test(frontend): cover auth pages, retry policy, filters and paging |
+| `92ad780` | 12 Dec 15:04 | <span class="phase phase--red">test</span> | test(frontend): raise coverage gates to just below the new levels |
+| `37cbbf2` | 12 Dec 15:04 | <span class="phase phase--chore">docs</span> | docs: use a real error code as the contract example |
+| `d65b22b` | 12 Dec 15:17 | <span class="phase phase--red">test</span> | test(auth): reject passwords longer than bcrypt's 72-byte limit |
+| `2bf2f4b` | 12 Dec 15:19 | <span class="phase phase--fix">fix</span> | fix(auth): measure the password limit in bytes, not characters |
+| `d01be59` | 12 Dec 15:44 | <span class="phase phase--red">test</span> | test(config): parse cors origins into a normalised list |
+| `074c65c` | 12 Dec 15:46 | <span class="phase phase--green">feat</span> | feat(config): accept bare hosts and lists in CORS_ORIGIN |
+| `0e45294` | 12 Dec 15:51 | <span class="phase phase--chore">docs</span> | docs: add a vitepress site with animated, theme-aware mermaid diagrams |
+| `c5a2543` | 12 Dec 15:51 | <span class="phase phase--chore">docs</span> | docs: architecture views and sequence diagrams for every critical flow |
+| `7928d28` | 12 Dec 15:51 | <span class="phase phase--chore">ci</span> | ci: build the docs on every push and publish them to github pages |
+| `58ef2b4` | 12 Dec 15:51 | <span class="phase phase--chore">chore</span> | chore(deploy): run the web app on render beside the api |
+| `75a9f48` | 12 Dec 15:53 | <span class="phase phase--chore">docs</span> | docs: sprints, decisions, quality and operations pages |
+| `fb3c053` | 12 Dec 15:57 | <span class="phase phase--chore">docs</span> | docs: report 196 backend tests after the config tests |
 
 <!-- /commits -->
 

@@ -48,16 +48,16 @@ flowchart LR
 
 | Commit | When | Type | Message |
 |---|---|---|---|
-| `dc3ff90` | 12 Dec 00:37 | <span class="phase phase--red">test</span> | test(booking): ticket count and seat availability rules |
-| `e4b13cd` | 12 Dec 00:41 | <span class="phase phase--green">feat</span> | feat(booking): ticket count value object and event.book seat guard |
-| `70bef5b` | 12 Dec 00:45 | <span class="phase phase--red">test</span> | test(booking): booking records user, tickets, frozen total and status |
-| `ac2f523` | 12 Dec 00:50 | <span class="phase phase--green">feat</span> | feat(booking): book tickets use case with atomic seat reservation port |
-| `7d3529f` | 12 Dec 00:52 | <span class="phase phase--red">test</span> | test(booking): concurrent bookings never oversell the last seats |
-| `79daa58` | 12 Dec 00:57 | <span class="phase phase--green">feat</span> | feat(booking): guard seats with a single conditional update and insert |
-| `7925a77` | 12 Dec 01:04 | <span class="phase phase--fix">fix</span> | fix(backend): never run integration files in parallel |
-| `34c4377` | 12 Dec 01:06 | <span class="phase phase--red">test</span> | test(booking): retried requests with an idempotency key book once |
-| `477b330` | 12 Dec 01:12 | <span class="phase phase--green">feat</span> | feat(booking): idempotent booking via the idempotency-key header |
-| `f69c361` | 12 Dec 01:18 | <span class="phase phase--green">feat</span> | feat(events): add seats to an upcoming event, admin-only |
+| `5acdb74` | 12 Dec 00:37 | <span class="phase phase--red">test</span> | test(booking): ticket count and seat availability rules |
+| `367ef75` | 12 Dec 00:41 | <span class="phase phase--green">feat</span> | feat(booking): ticket count value object and event.book seat guard |
+| `b1b3901` | 12 Dec 00:45 | <span class="phase phase--red">test</span> | test(booking): booking records user, tickets, frozen total and status |
+| `94df741` | 12 Dec 00:50 | <span class="phase phase--green">feat</span> | feat(booking): book tickets use case with atomic seat reservation port |
+| `1f4fbb4` | 12 Dec 00:52 | <span class="phase phase--red">test</span> | test(booking): concurrent bookings never oversell the last seats |
+| `8111e6e` | 12 Dec 00:57 | <span class="phase phase--green">feat</span> | feat(booking): guard seats with a single conditional update and insert |
+| `b33d0cf` | 12 Dec 01:04 | <span class="phase phase--fix">fix</span> | fix(backend): never run integration files in parallel |
+| `902bd3b` | 12 Dec 01:06 | <span class="phase phase--red">test</span> | test(booking): retried requests with an idempotency key book once |
+| `2060c15` | 12 Dec 01:12 | <span class="phase phase--green">feat</span> | feat(booking): idempotent booking via the idempotency-key header |
+| `386b340` | 12 Dec 01:18 | <span class="phase phase--green">feat</span> | feat(events): add seats to an upcoming event, admin-only |
 
 <!-- /commits -->
 
