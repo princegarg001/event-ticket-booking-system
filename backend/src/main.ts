@@ -13,13 +13,7 @@ async function bootstrap(): Promise<void> {
 
   // Behind Render/Vercel/any load balancer: trust the first proxy so rate limits see real IPs.
   app.set('trust proxy', 1);
-  configureHttp(app, {
-    corsOrigins: config
-      .get('CORS_ORIGIN', { infer: true })
-      .split(',')
-      .map((origin) => origin.trim())
-      .filter(Boolean),
-  });
+  configureHttp(app, { corsOrigins: config.get('CORS_ORIGIN', { infer: true }) });
 
   const openApi = new DocumentBuilder()
     .setTitle('Event Ticket Booking API')

@@ -11,6 +11,18 @@ const duration = z
   );
 
 /**
+ * Comma-separated allowed origins, normalised: trimmed, no trailing slash, and a bare host
+ * (as Render and similar platforms provide it) treated as https.
+ */
+const origins = z.string().transform((list) =>
+  list
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean)
+    .map((origin) => (origin.includes('://') ? origin : `https://${origin}`)),
+);
+
+/**
  * Single, validated source of runtime configuration. The app refuses to boot on a
  * misconfiguration instead of failing later on the first request that needs a value.
  */
@@ -22,7 +34,7 @@ export const envSchema = z.object({
   /** Access-token lifetime, in seconds after parsing. */
   JWT_EXPIRES_IN: duration.default('1d'),
   BCRYPT_SALT_ROUNDS: z.coerce.number().int().min(4).max(15).default(12),
-  CORS_ORIGIN: z.string().default('http://localhost:5173'),
+  CORS_ORIGIN: origins.default('http://localhost:5173'),
   THROTTLE_TTL_MS: z.coerce.number().int().positive().default(60_000),
   THROTTLE_LIMIT: z.coerce.number().int().positive().default(120),
 });
