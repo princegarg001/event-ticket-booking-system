@@ -19,7 +19,7 @@
 - **Prices frozen at purchase,** in integer cents everywhere — no floating-point money.
 - **Hexagonal architecture.** A pure domain layer, driven entirely by tests; NestJS and Prisma
   are details at the edge.
-- **One error contract.** RFC 9457 problem documents with stable codes (`EVENT_SOLD_OUT`-style),
+- **One error contract.** RFC 9457 problem documents with stable codes (e.g. `INSUFFICIENT_SEATS`),
   mapped to 400/401/403/404/409/422 in a single place.
 - **Defence in depth.** Database `CHECK` constraints and unique indexes back every rule, so
   even a buggy code path cannot store negative seats or a wrong total.

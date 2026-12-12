@@ -7,7 +7,7 @@ export type DomainErrorKind =
 
 export abstract class DomainError extends Error {
   abstract readonly kind: DomainErrorKind;
-  /** Stable, machine-readable identifier clients can branch on, e.g. `EVENT_SOLD_OUT`. */
+  /** Stable, machine-readable identifier clients can branch on, e.g. `INSUFFICIENT_SEATS`. */
   abstract readonly code: string;
 
   constructor(message: string) {
