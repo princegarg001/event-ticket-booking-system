@@ -24,7 +24,7 @@
   mapped to 400/401/403/404/409/422 in a single place.
 - **Defence in depth.** Database `CHECK` constraints and unique indexes back every rule, so
   even a buggy code path cannot store negative seats or a wrong total.
-- **Tested at every level:** 193 backend tests (unit + PostgreSQL integration), 89 frontend
+- **Tested at every level:** 196 backend tests (unit + PostgreSQL integration), 89 frontend
   tests, and a Playwright journey across the real stack. Coverage gates in CI.
 
 ## Documentation
@@ -161,7 +161,7 @@ Full numbers and how to regenerate them: **[docs/quality/test-report.md](docs/qu
 
 | Suite | Tests | Coverage (lines) |
 |---|---|---|
-| Backend — unit (domain, use cases, guards, filters) | 119 | merged with integration below |
+| Backend — unit (domain, use cases, guards, filters) | 122 | merged with integration below |
 | Backend — integration (HTTP + PostgreSQL) | 74 | **97.9%** lines, 97% statements |
 | Frontend — components, pages, client | 89 | **97.1%** lines |
 | End to end — Playwright (full stack) | 1 journey | — |

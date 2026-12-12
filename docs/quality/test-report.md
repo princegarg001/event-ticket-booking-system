@@ -4,7 +4,7 @@ Measured on 2026-12-12 by replaying each CI job: a fresh clone, Node 20, `npm ci
 PostgreSQL 16 database. All suites pass.
 
 <StatGrid :stats="[
-  { value: 193, label: 'Backend tests', hint: '30 files · all passing' },
+  { value: 196, label: 'Backend tests', hint: '30 files · all passing' },
   { value: 89, label: 'Frontend tests', hint: '20 files · all passing' },
   { value: 97.9, decimals: 1, suffix: '%', label: 'Backend lines' },
   { value: 97.1, decimals: 1, suffix: '%', label: 'Frontend lines' },
@@ -14,9 +14,9 @@ PostgreSQL 16 database. All suites pass.
 
 | Suite | Files | Tests | Passing | Coverage |
 |---|---|---|---|---|
-| Backend: unit (domain, use cases, guards, validators, error filter) | 23 | 119 | 119 | merged below |
+| Backend: unit (domain, use cases, guards, validators, error filter) | 23 | 122 | 122 | merged below |
 | Backend: integration (HTTP + PostgreSQL) | 7 | 74 | 74 | merged below |
-| **Backend total** | **30** | **193** | **193** | **96.98% statements · 81.77% branches · 98.04% functions · 97.93% lines** |
+| **Backend total** | **30** | **196** | **196** | **96.99% statements · 81.86% branches · 98.06% functions · 97.94% lines** |
 | Frontend: components, pages, API client | 20 | 89 | 89 | 97.10% statements · 89.47% branches · 87.12% functions · 97.10% lines |
 | End to end: Playwright (browser → Vite → Nest → PostgreSQL) | 1 | 1 journey | 1 | — |
 
@@ -24,7 +24,7 @@ PostgreSQL 16 database. All suites pass.
 xychart-beta
   x-axis ["Backend stmts", "Backend branches", "Backend funcs", "Backend lines", "Frontend stmts", "Frontend branches", "Frontend funcs", "Frontend lines"]
   y-axis "percent" 0 --> 100
-  bar [96.98, 81.77, 98.04, 97.93, 97.1, 89.47, 87.12, 97.1]
+  bar [96.99, 81.86, 98.06, 97.94, 97.1, 89.47, 87.12, 97.1]
   line [95, 80, 95, 95, 95, 87, 85, 95]
 ```
 
@@ -85,11 +85,11 @@ cd frontend && npm run test:e2e      # needs a seeded database; starts both serv
 ::: details Backend: coverage summary
 ```
 Test Suites: 30 passed, 30 total
-Tests:       193 passed, 193 total
-Statements   : 96.98% ( 1124/1159 )
-Branches     : 81.77% ( 332/406 )
-Functions    : 98.04% ( 301/307 )
-Lines        : 97.93% ( 1043/1065 )
+Tests:       196 passed, 196 total
+Statements   : 96.99% ( 1128/1163 )
+Branches     : 81.86% ( 334/408 )
+Functions    : 98.06% ( 304/310 )
+Lines        : 97.94% ( 1047/1069 )
 ```
 :::
 

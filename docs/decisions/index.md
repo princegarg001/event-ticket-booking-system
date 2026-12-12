@@ -32,7 +32,7 @@ testable without a database or HTTP, and outlive framework choices.
 **Decision.** Each feature module has `domain`, `application` (use cases and ports),
 `infrastructure` and `interface` layers. Use cases are plain classes wired with `useFactory`.
 
-**Consequences.** 119 unit tests run in about a second with in-memory adapters. Adapters must
+**Consequences.** 122 unit tests run in about a second with in-memory adapters. Adapters must
 honour the same contract, so a contract suite runs against both. There is a little more wiring
 than "services calling Prisma".
 
