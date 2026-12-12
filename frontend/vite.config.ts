@@ -37,7 +37,7 @@ export default defineConfig({
       ],
       reporter: ['text-summary', 'lcov', 'json-summary'],
       // Just under current levels: a regression fails CI, normal churn does not.
-      thresholds: { statements: 90, branches: 85, functions: 75, lines: 90 },
+      thresholds: { statements: 95, branches: 87, functions: 85, lines: 95 },
     },
   },
 });
