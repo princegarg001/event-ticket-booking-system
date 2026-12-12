@@ -16,7 +16,7 @@ flowchart LR
 
 | Threat | Control |
 |---|---|
-| Password theft from a database leak | bcrypt (cost 12 by default) |
+| Password theft from a database leak | bcrypt: cost 12 by default, 10 on the free 0.1-CPU production instance (OWASP's minimum), where cost 12 took ~2.5 s per login. Each hash stores its own cost, so changing it never invalidates existing passwords |
 | Silent password truncation | bcrypt ignores input after byte 72, so validation limits passwords to 72 **UTF-8 bytes** (not characters) |
 | Account enumeration through login timing | unknown emails are compared against a decoy hash of the same cost; one vague error for every failure |
 | Credential stuffing, brute force | stricter rate limit on `/auth/login` and `/auth/register` (10/min by default), plus a global budget |
