@@ -1,0 +1,443 @@
+/* ---------- Brand: the product's indigo, with a cyan accent ---------- */
+:root {
+  --vp-c-brand-1: #4f46e5;
+  --vp-c-brand-2: #6366f1;
+  --vp-c-brand-3: #6366f1;
+  --vp-c-brand-soft: rgba(99, 102, 241, 0.14);
+  --tk-accent: #06b6d4;
+  --tk-card: #ffffff;
+  --tk-card-border: #e5e7eb;
+  --tk-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+  --tk-shadow-hover: 0 2px 4px rgba(15, 23, 42, 0.06), 0 18px 40px -16px rgba(79, 70, 229, 0.35);
+  --tk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #4f46e5 10%, #06b6d4 50%, #4f46e5 90%);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #6366f1 40%, #22d3ee 60%);
+  --vp-home-hero-image-filter: blur(56px);
+  --vp-font-family-base: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark {
+  --vp-c-brand-1: #a5b4fc;
+  --vp-c-brand-2: #818cf8;
+  --vp-c-brand-3: #6366f1;
+  --vp-c-brand-soft: rgba(129, 140, 248, 0.16);
+  --tk-accent: #22d3ee;
+  --tk-card: #202127;
+  --tk-card-border: #2e2e32;
+  --tk-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --tk-shadow-hover: 0 18px 40px -18px rgba(129, 140, 248, 0.45);
+  --vp-home-hero-name-background: linear-gradient(120deg, #a5b4fc 10%, #22d3ee 50%, #a5b4fc 90%);
+}
+
+/* ---------- Home ---------- */
+.VPHero .name {
+  background-size: 200% auto;
+  animation: tk-shimmer 9s linear infinite;
+}
+.VPHero .image-bg {
+  animation: tk-breathe 7s ease-in-out infinite;
+}
+.VPHero .main > * {
+  animation: tk-rise 0.7s var(--tk-ease) both;
+}
+.VPHero .main > *:nth-child(2) { animation-delay: 0.08s; }
+.VPHero .main > *:nth-child(3) { animation-delay: 0.16s; }
+.VPHero .main > *:nth-child(4) { animation-delay: 0.24s; }
+
+.VPFeatures .item {
+  animation: tk-rise 0.6s var(--tk-ease) both;
+}
+.VPFeatures .item:nth-child(1) { animation-delay: 0.2s; }
+.VPFeatures .item:nth-child(2) { animation-delay: 0.27s; }
+.VPFeatures .item:nth-child(3) { animation-delay: 0.34s; }
+.VPFeatures .item:nth-child(4) { animation-delay: 0.41s; }
+.VPFeatures .item:nth-child(5) { animation-delay: 0.48s; }
+.VPFeatures .item:nth-child(6) { animation-delay: 0.55s; }
+
+.VPFeature {
+  transition:
+    transform 0.35s var(--tk-ease),
+    box-shadow 0.35s var(--tk-ease),
+    border-color 0.35s var(--tk-ease);
+}
+.VPFeature:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--tk-shadow-hover);
+  border-color: var(--vp-c-brand-2);
+}
+
+/* ---------- Page entrance ---------- */
+.VPDoc .content-container > .main {
+  animation: tk-rise 0.45s var(--tk-ease) both;
+}
+
+/* ---------- Diagrams ---------- */
+.mmd {
+  position: relative;
+  margin: 24px 0;
+  padding: 20px 16px 12px;
+  border: 1px solid var(--tk-card-border);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 1px 1px, var(--vp-c-divider) 1px, transparent 0) 0 0 / 18px 18px,
+    var(--tk-card);
+  box-shadow: var(--tk-shadow);
+  transition:
+    box-shadow 0.35s var(--tk-ease),
+    border-color 0.35s var(--tk-ease);
+}
+.mmd:hover {
+  box-shadow: var(--tk-shadow-hover);
+  border-color: var(--vp-c-brand-soft);
+}
+.mmd__canvas {
+  /* Block + auto margins (not flex centering), so an overflowing diagram scrolls from its
+     left edge instead of being cut off on both sides. */
+  display: block;
+  overflow-x: auto;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s var(--tk-ease),
+    transform 0.6s var(--tk-ease);
+}
+.mmd--visible .mmd__canvas {
+  opacity: 1;
+  transform: none;
+}
+.mmd__canvas svg {
+  display: block;
+  margin: 0 auto;
+  height: auto;
+}
+.mmd figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+.mmd__skeleton {
+  height: 220px;
+  border-radius: 10px;
+  background: linear-gradient(
+    100deg,
+    var(--vp-c-bg-soft) 30%,
+    var(--vp-c-brand-soft) 50%,
+    var(--vp-c-bg-soft) 70%
+  );
+  background-size: 300% 100%;
+  animation: tk-skeleton 1.4s ease-in-out infinite;
+}
+.mmd__error {
+  color: var(--vp-c-danger-1);
+  font-size: 14px;
+}
+.mmd__error pre {
+  white-space: pre-wrap;
+  font-size: 12px;
+}
+.mmd__expand {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--tk-card-border);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    color 0.2s,
+    transform 0.2s var(--tk-ease);
+}
+.mmd:hover .mmd__expand,
+.mmd__expand:focus-visible {
+  opacity: 1;
+}
+.mmd__expand:hover {
+  color: var(--vp-c-brand-1);
+  transform: scale(1.08);
+}
+@media (hover: none) {
+  .mmd__expand { opacity: 1; }
+}
+
+/* Sequence diagrams play their messages in order. */
+.mmd--visible .mmd__canvas .messageLine0 {
+  stroke-dasharray: 2400;
+  stroke-dashoffset: 2400;
+  animation: tk-draw 0.55s var(--tk-ease) forwards;
+  animation-delay: calc(var(--seq, 0) * 110ms + 200ms);
+}
+.mmd--visible .mmd__canvas .messageLine1,
+.mmd--visible .mmd__canvas .messageText {
+  animation: tk-fade 0.45s var(--tk-ease) both;
+  animation-delay: calc(var(--seq, 0) * 110ms + 240ms);
+}
+
+/* Flowcharts: nodes fade in, then the edges draw between them. (Opacity only: mermaid places
+   nodes with an SVG transform attribute, which any CSS transform would override.) */
+.mmd--visible .mmd__canvas .node {
+  animation: tk-fade 0.5s var(--tk-ease) both;
+  animation-delay: calc(var(--seq, 0) * 45ms + 120ms);
+}
+.mmd--visible .mmd__canvas .flowchart-link.edge-pattern-solid,
+.mmd--visible .mmd__canvas .flowchart-link.edge-pattern-thick,
+.mmd--visible .mmd__canvas .transition,
+.mmd--visible .mmd__canvas .relation {
+  stroke-dasharray: 2400;
+  stroke-dashoffset: 2400;
+  animation: tk-draw 0.8s var(--tk-ease) forwards;
+  animation-delay: calc(var(--seq, 0) * 45ms + 200ms);
+}
+.mmd--visible .mmd__canvas .edgeLabel {
+  animation: tk-fade 0.5s ease both;
+  animation-delay: 0.7s;
+}
+/* Hovering a flowchart shows the direction of travel. */
+.mmd--flowchart:hover .mmd__canvas .flowchart-link.edge-pattern-solid,
+.mmd--graph:hover .mmd__canvas .flowchart-link.edge-pattern-solid {
+  stroke-dasharray: 7 5;
+  stroke-dashoffset: 0;
+  animation: tk-flow 0.9s linear infinite;
+}
+
+/* Gantt bars grow along the timeline. */
+.mmd--visible .mmd__canvas .task {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: tk-grow 0.7s var(--tk-ease) both;
+  animation-delay: calc(var(--seq, 0) * 70ms + 150ms);
+}
+
+/* ---------- Expanded diagram ---------- */
+html.mmd-lock {
+  overflow: hidden;
+}
+.mmd-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+}
+.mmd-modal__panel {
+  width: min(1400px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid var(--tk-card-border);
+  background: var(--vp-c-bg);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.45);
+}
+.mmd-modal__panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-weight: 600;
+}
+.mmd-modal__panel header button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--vp-c-text-2);
+}
+.mmd-modal__panel header button:hover {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+}
+.mmd-modal__body {
+  overflow: auto;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+}
+.mmd-modal__body svg {
+  max-width: none !important;
+  min-width: min(100%, 900px);
+  height: auto;
+}
+.mmd-modal-enter-active,
+.mmd-modal-leave-active {
+  transition: opacity 0.25s ease;
+}
+.mmd-modal-enter-active .mmd-modal__panel,
+.mmd-modal-leave-active .mmd-modal__panel {
+  transition: transform 0.3s var(--tk-ease);
+}
+.mmd-modal-enter-from,
+.mmd-modal-leave-to {
+  opacity: 0;
+}
+.mmd-modal-enter-from .mmd-modal__panel,
+.mmd-modal-leave-to .mmd-modal__panel {
+  transform: scale(0.96) translateY(10px);
+}
+
+/* ---------- Stats ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+.stat {
+  padding: 18px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--tk-card-border);
+  background: var(--tk-card);
+  box-shadow: var(--tk-shadow);
+  animation: tk-rise 0.6s var(--tk-ease) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+  transition:
+    transform 0.3s var(--tk-ease),
+    box-shadow 0.3s var(--tk-ease);
+}
+.stat:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--tk-shadow-hover);
+}
+.stat__value {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, var(--vp-c-brand-1), var(--tk-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.stat__label {
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.stat__hint {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+}
+.home-section {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+@media (min-width: 640px) {
+  .home-section { padding: 0 48px 64px; }
+}
+@media (min-width: 960px) {
+  .home-section { padding: 0 64px 72px; }
+}
+
+/* ---------- Sprint and ADR pills ---------- */
+.pill {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  margin-right: 6px;
+}
+.pill--done { background: rgba(16, 185, 129, 0.14); color: #059669; }
+.dark .pill--done { color: #34d399; }
+.pill--time { background: var(--vp-c-default-soft); color: var(--vp-c-text-2); }
+
+.phase {
+  display: inline-block;
+  min-width: 64px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-2);
+}
+.phase--red { background: rgba(244, 63, 94, 0.14); color: #e11d48; }
+.phase--green { background: rgba(16, 185, 129, 0.14); color: #059669; }
+.phase--refactor { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); }
+.phase--fix { background: rgba(245, 158, 11, 0.16); color: #b45309; }
+.dark .phase--red { color: #fb7185; }
+.dark .phase--green { color: #34d399; }
+.dark .phase--fix { color: #fbbf24; }
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+}
+.vp-doc img {
+  border-radius: 12px;
+  border: 1px solid var(--tk-card-border);
+  box-shadow: var(--tk-shadow);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes tk-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tk-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes tk-pop {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tk-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes tk-flow {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes tk-grow {
+  from { opacity: 0; transform: scaleX(0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tk-shimmer {
+  to { background-position: 200% center; }
+}
+@keyframes tk-breathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+}
+@keyframes tk-skeleton {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .mmd__canvas {
+    opacity: 1;
+    transform: none;
+  }
+  .mmd__canvas .messageLine0,
+  .mmd__canvas .flowchart-link,
+  .mmd__canvas .transition,
+  .mmd__canvas .relation {
+    stroke-dashoffset: 0 !important;
+  }
+}

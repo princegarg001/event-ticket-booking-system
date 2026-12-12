@@ -1,0 +1,13 @@
+import DefaultTheme from 'vitepress/theme';
+import type { Theme } from 'vitepress';
+import MermaidDiagram from './components/MermaidDiagram.vue';
+import StatGrid from './components/StatGrid.vue';
+import './style.css';
+
+export default {
+  extends: DefaultTheme,
+  enhanceApp({ app }) {
+    app.component('MermaidDiagram', MermaidDiagram);
+    app.component('StatGrid', StatGrid);
+  },
+} satisfies Theme;

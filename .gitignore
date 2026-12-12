@@ -52,3 +52,6 @@ Thumbs.db
 
 # Embedded PostgreSQL data (npm run db:embedded)
 .pgdata/
+
+# VitePress (docs/)
+docs/.vitepress/cache/
