@@ -19,7 +19,7 @@ flowchart LR
 ## 1. Configure
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/princegarg001/event-ticket-booking-system.git
 cd event-ticket-booking-system
 npm install                       # git hooks: Husky, lint-staged, commitlint
 cp .env.example backend/.env      # then set JWT_SECRET to a long random string
