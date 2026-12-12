@@ -48,6 +48,8 @@ describe('Auth (HTTP + PostgreSQL)', () => {
       ['a malformed email', { email: 'nope' }],
       ['a short password', { password: 'short' }],
       ['a blank name', { name: '   ' }],
+      // bcrypt ignores everything after byte 72; 40 × "é" is 40 characters but 80 bytes.
+      ['a password longer than 72 UTF-8 bytes', { password: 'é'.repeat(40) }],
     ])('rejects %s', async (_case, override) => {
       const res = await t
         .http()
@@ -55,6 +57,14 @@ describe('Auth (HTTP + PostgreSQL)', () => {
         .send({ ...ada, ...override })
         .expect(400);
       expect(res.body.code).toBe('VALIDATION_FAILED');
+    });
+
+    it('accepts a password of exactly 72 bytes', async () => {
+      await t
+        .http()
+        .post('/auth/register')
+        .send({ ...ada, password: 'a'.repeat(72) })
+        .expect(201);
     });
   });
 
