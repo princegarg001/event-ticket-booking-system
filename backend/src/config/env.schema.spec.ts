@@ -23,6 +23,25 @@ describe('validateEnv', () => {
     expect(() => validateEnv({ ...valid, JWT_EXPIRES_IN: '1 day' })).toThrow(/JWT_EXPIRES_IN/);
   });
 
+  describe('CORS_ORIGIN', () => {
+    it('defaults to the local web app', () => {
+      expect(validateEnv(valid).CORS_ORIGIN).toEqual(['http://localhost:5173']);
+    });
+
+    it('splits a comma-separated list and drops blanks and trailing slashes', () => {
+      const env = validateEnv({
+        ...valid,
+        CORS_ORIGIN: ' https://a.example.com/ , http://localhost:5173,, ',
+      });
+      expect(env.CORS_ORIGIN).toEqual(['https://a.example.com', 'http://localhost:5173']);
+    });
+
+    it('treats a bare host, as hosting platforms provide it, as an https origin', () => {
+      const env = validateEnv({ ...valid, CORS_ORIGIN: 'ticketly-web.onrender.com' });
+      expect(env.CORS_ORIGIN).toEqual(['https://ticketly-web.onrender.com']);
+    });
+  });
+
   it('requires a database URL', () => {
     expect(() => validateEnv({ JWT_SECRET: valid.JWT_SECRET })).toThrow(/DATABASE_URL/);
   });
