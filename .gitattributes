@@ -1,0 +1,9 @@
+# Check out text files with LF on every OS. Prettier enforces LF, and Git for Windows
+# defaults to CRLF checkouts, which would fail `npm run lint` and break the shell hooks.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary
+*.woff2 binary
