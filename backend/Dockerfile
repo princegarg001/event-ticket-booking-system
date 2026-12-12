@@ -2,6 +2,8 @@
 # ---- build: install everything, generate the Prisma client, compile -------------------------
 FROM node:20-alpine AS build
 WORKDIR /app
+# Prisma picks its query engine from the system OpenSSL; without it, Alpine gets the wrong one.
+RUN apk add --no-cache openssl
 COPY package.json package-lock.json ./
 COPY prisma ./prisma
 RUN npm ci
@@ -22,4 +24,5 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
   CMD wget -qO- "http://127.0.0.1:${PORT:-3000}/health" || exit 1
 # Apply pending migrations, then start. `migrate deploy` never generates or resets anything.
-CMD ["sh", "-c", "npx prisma migrate deploy && node dist/main.js"]
+# The Prisma CLI is a production dependency, so this uses the locked version — never a download.
+CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy && exec node dist/main.js"]
